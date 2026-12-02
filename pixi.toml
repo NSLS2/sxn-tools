@@ -59,7 +59,7 @@ bluesky-queueserver-api = ">=0.0.13, <0.1.0"
 # thread the required configuration through both the task and files checked into
 # the profile.  These will interact with the ansible roles for pushing out the
 # systemd units
-qs-backend = { cmd = "start-re-manager --profile-dir=.", default-environment = "qs", description = "Start the queueserver RE Manager using this profile" }
+qs-backend = { cmd = "start-re-manager --startup-script=src/sxn_tools/profiles/collection.py", default-environment = "qs", description = "Start the queueserver RE Manager using this profile" }
 qs-server = { cmd = "uvicorn --host localhost --port 60610 bluesky_httpserver.server:app", default-environment = "qs", description = "Start the queueserver HTTP server on localhost:60610" }
 
 [feature.terminal.dependencies]
@@ -78,7 +78,7 @@ cmd = "test -n \"$BS_PROFILE\" || (echo 'BS_PROFILE is not set, e.g. BS_PROFILE=
 # Uncomment to set the TLA the profile uses (ENDSTATION_ACRONYM takes precedence)
 # You'll want it set here to have the TLA available in mock mode on non beamline systems
 # such as CI or a personal development machine.
-# BEAMLINE_ACRONYM = "TLA"
+BEAMLINE_ACRONYM = "SXN"
 # ENDSTATION_ACRONYM = "TLA"
 
 [feature.py311.dependencies]

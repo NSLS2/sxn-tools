@@ -93,8 +93,8 @@ RE.md["versions"]["sxn_tools"] = sxn_tools.__version__
 
 # Beamline and facility metadata
 RE.md["facility"] = "NSLS-II"
-RE.md["beamline_id"] = ""  # Set the beamline ID (i.e. 27-ID-1)
-RE.md["group"] = TLA
+RE.md["beamline_id"] = "29-ID-1"
+RE.md["group"] = "SXN"
 
 # Get the IPython shell and set up the custom prompt to show the current proposal ID.
 ipython = get_ipython()

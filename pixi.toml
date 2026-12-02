@@ -2,36 +2,13 @@
 channels = ["conda-forge"]
 name = "sxn-tools"
 # Qt6 (pyside6) on conda-forge requires macOS >= 14
-platforms = ["linux-64", { name = "macos-arm64", subdir = "osx-arm64", macos = "14.0" }]
+platforms = ["linux-64", { name = "macos-arm64", platform = "osx-arm64", macos = "14.0" }]
 version = "0.1.0"
-requires-pixi = ">=0.85.0"
+requires-pixi = ">=0.83.0"
 
 # Skip packages published in the last 7 days to limit exposure to compromised releases
 [workspace.exclude-newer]
 cutoff = "7days"
-
-[workspace.exclude-newer.exemptions]
-# Security floors in [dependencies] may need fixes published within the cooldown
-ca-certificates = "*"
-certifi = "*"
-pip = "*"
-# Packages managed by us or direct collaborators
-bluesky = "*"
-bluesky-base = "*"
-bluesky-tiled-plugins = "*"
-event-model = "*"
-nslsii = "*"
-ophyd = "*"
-ophyd-async = "*"
-redis-json-dict = "*"
-tiled = "*"
-tiled-base = "*"
-tiled-client = "*"
-tiled-formats = "*"
-tiled-server = "*"
-bluesky-httpserver = "*"
-bluesky-queueserver = "*"
-bluesky-queueserver-api = "*"
 
 [dependencies]
 bluesky = ">=1.16.0,<2"

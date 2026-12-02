@@ -191,3 +191,11 @@ extend-ignore-names = ["RE"]
 
 [tool.importlinter]
 root_package = "sxn_tools"
+
+[[tool.importlinter.contracts]]
+name = "Library layering (profiles are unconstrained)"
+type = "layers"
+layers = [
+  "sxn_tools.plans",
+  "sxn_tools.devices",
+]

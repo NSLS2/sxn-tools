@@ -3,11 +3,11 @@ requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 [project]
-name = "sxntools"
+name = "sxn-tools"
 authors = [
-  { name = "Brookhaven National Laboratory", email = "thopkins1@bnl.gov" },
+  { name = "Brookhaven National Laboratory", email = "mrakitin@bnl.gov" },
 ]
-description = "Tools for the NSLS-II Soft X-ray Nanoprobe beamline"
+description = "Tools for NSLS-II SXN Beamline"
 license = "BSD-3-Clause"
 requires-python = ">=3.11,<3.14"
 classifiers = [
@@ -24,46 +24,128 @@ classifiers = [
   "Typing :: Typed",
 ]
 dynamic = ["version"]
-dependencies = []
+# Extras are inlined because pixi warns on extras of conda-provided packages
+# (https://github.com/prefix-dev/pixi/issues/4819)
+dependencies = [
+  "bluesky",
+  "bluesky-tiled-plugins",
+  "nslsii>=0.13.0",
+  "ophyd-async",
+  # ophyd-async[ca, pva, sim]
+  "aioca>=2.0a4",
+  "h5py",
+  "p4p>=4.2.0",
+  "tiled",
+  # tiled[client]
+  "awkward>=2.4.3",
+  "blosc2",
+  # dask[array, dataframe] constraints are folded into numpy/pandas/pyarrow
+  "dask",
+  "entrypoints",
+  "lz4",
+  "ndindex",
+  "numba>=0.59.0",
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "pyarrow>=16.0",
+  "ragged",
+  "rich",
+  "sparse>=0.15.5",
+  "stamina",
+  "watchfiles",
+  "websockets",
+  "xarray",
+  "zstandard",
+]
 
 [dependency-groups]
 dev = [
+  "import-linter",
+  "mdformat",
+  "mdformat-frontmatter",
+  "mdformat-ruff",
+  "nbstripout",
   "pre-commit",
+  "pre-commit-hooks",
   "pyright",
   "pytest",
+  "pytest-asyncio",
   "pytest-cov",
+  "pytest-mock",
+  "pytest-timeout",
   "ruff",
+  "tiled[client,server]",
+]
+docs = [
+  "pydata-sphinx-theme>=0.12",
+  "myst-parser",
+  "sphinx-autobuild",
+  "sphinx-autodoc2",
+  "sphinxcontrib-mermaid",
+  "sphinx-copybutton",
+  "sphinx-design",
 ]
 
 [project.urls]
-Homepage = "https://github.com/NSLS2/sxntools"
-Issues = "https://github.com/NSLS2/sxntools/issues"
-Changelog = "https://github.com/NSLS2/sxntools/releases"
+Homepage = "https://github.com/NSLS2/sxn-tools"
+Issues = "https://github.com/NSLS2/sxn-tools/issues"
+Changelog = "https://github.com/NSLS2/sxn-tools/releases"
 
 [tool.hatch.version]
 source = "vcs"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build]
+artifacts = ["src/sxn_tools/_version.py"]
 
 [tool.hatch.version.raw-options]
 fallback_version = "0.0.0"
 local_scheme = "no-local-version"
 
+[tool.hatch.build.hooks.vcs]
+version-file = "src/sxn_tools/_version.py"
+
 [tool.hatch.build.targets.wheel]
-packages = ["src/sxntools"]
+packages = ["src/sxn_tools"]
 
 [tool.pyright]
 typeCheckingMode = "standard"
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "--strict-config --strict-markers"
+# Run pytest with all our checkers, and don't spam us with massive tracebacks on error
+addopts = """
+    --tb=native -vv --strict-markers --doctest-modules
+    --doctest-glob="*.rst" --doctest-glob="*.md"
+    --ignore=docs/examples --ignore=docs/_scripts --ignore=src/sxn_tools/profiles
+    """
+# https://iscinumpy.gitlab.io/post/bound-version-constraints/#watch-for-warnings
+filterwarnings = [
+    "error",
+    "ignore:tagMap is deprecated:DeprecationWarning:ldap3",
+    "ignore:typeMap is deprecated:DeprecationWarning:ldap3",
+]
+# Doctest python code in docs, python code in src docstrings, test functions in tests
+testpaths = "docs src tests"
+log_format = "%(asctime)s,%(msecs)03d %(levelname)s (%(threadName)s) %(message)s"
+log_date_format = "%H:%M:%S"
+
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+timeout = 60
+
+[tool.coverage.run]
+patch = ["subprocess"]
+# branch = true
 
 [tool.coverage.paths]
-# Tests run against the installed package; map coverage back to the source tree.
+# Tests are run from installed location, map back to the src directory
 source = ["src"]
 
 [tool.ruff]
 target-version = "py311"
-line-length = 125
+line-length = 88
 lint.select = [
   "B",       # flake8-bugbear
   "C4",      # flake8-comprehensions
@@ -80,6 +162,7 @@ lint.select = [
   "W",       # pycodestyle warnings
 ]
 lint.ignore = [
+  "B901", # Return in a generator is needed for plans
   "D102", # Inherited abstract methods do not need duplicate docstrings.
   "D107", # Class docstrings document initialization.
 ]
@@ -88,5 +171,31 @@ lint.preview = true
 [tool.ruff.lint.pydocstyle]
 convention = "numpy"
 
+[tool.ruff.lint.isort]
+known-first-party = ["sxn_tools"]
+
 [tool.ruff.lint.per-file-ignores]
+# By default, private member access is allowed in tests
 "tests/**/*" = ["D", "S101", "SLF001"]
+# Profiles import names for use in the interactive session
+"src/sxn_tools/profiles/**/*" = ["F401"]
+
+[tool.ruff.lint.flake8-import-conventions.extend-aliases]
+# We often shorten "Annotated" to "A" for brevity
+# in ophyd-async declarative style devices
+"typing.Annotated" = "A"
+
+[tool.ruff.lint.pep8-naming]
+# The fixture RE is commonly used in tests
+extend-ignore-names = ["RE"]
+
+[tool.importlinter]
+root_package = "sxn_tools"
+
+[[tool.importlinter.contracts]]
+name = "Library layering (profiles are unconstrained)"
+type = "layers"
+layers = [
+  "sxn_tools.plans",
+  "sxn_tools.devices",
+]

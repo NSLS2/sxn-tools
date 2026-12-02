@@ -10,7 +10,8 @@ permissions:
   contents: read
 
 jobs:
-  checks:
+  lint:
+    name: Lint
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -20,18 +21,44 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Install uv and Python
-        uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+      - name: Install pixi environment
+        uses: prefix-dev/setup-pixi@ad1da6449d9e506fd127fd67ab2d054a769f6a94 # v0.11.2
         with:
-          version: "0.13.0"
-          python-version: "3.13"
-          enable-cache: true
-
-      - name: Install development environment
-        run: uv sync --group dev
+          pixi-version: v0.82.1
+          environments: dev
 
       - name: Run pre-commit checks
-        run: uv run pre-commit run --all-files --show-diff-on-failure
+        run: pixi run --as-is -e dev pre-commit run --all-files --show-diff-on-failure
+
+  unit-tests:
+    name: Unit Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - environment: py311
+            python-version: "3.11"
+          - environment: py312
+            python-version: "3.12"
+          - environment: py313
+            python-version: "3.13"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install pixi environment
+        uses: prefix-dev/setup-pixi@ad1da6449d9e506fd127fd67ab2d054a769f6a94 # v0.11.2
+        with:
+          pixi-version: v0.82.1
+          environments: ${{ matrix.environment }}
+
+      - name: Run tests
+        run: pixi run --as-is -e ${{ matrix.environment }} tests
 
       - name: Build distributions
-        run: uv build
+        run: pixi run --as-is -e ${{ matrix.environment }} hatch build

@@ -55,7 +55,7 @@ _parser.add_argument(
 )
 
 # Determine if we are running in CI/mock mode
-MOCK = vars(_parser.parse_args())["mock"]
+MOCK = _parser.parse_known_args()[0].mock
 
 # Where TiledWriter backs up documents it could not write to Tiled.
 if MOCK:

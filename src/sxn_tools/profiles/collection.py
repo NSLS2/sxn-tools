@@ -40,7 +40,7 @@ os.environ["OPHYD_ASYNC_PRESERVE_DETECTOR_STATE"] = "YES"
 TLA = os.environ.get("ENDSTATION_ACRONYM") or os.environ.get("BEAMLINE_ACRONYM")
 if not TLA:
     raise RuntimeError(
-        "TLA could not be determined from ENDSTATION_ACRONYM or",
+        "TLA could not be determined from ENDSTATION_ACRONYM or"
         " BEAMLINE_ACRONYM environment variables.",
     )
 else:

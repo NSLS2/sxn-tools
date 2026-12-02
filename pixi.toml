@@ -2,7 +2,7 @@
 channels = ["conda-forge"]
 name = "sxn-tools"
 # Qt6 (pyside6) on conda-forge requires macOS >= 14
-platforms = ["linux-64", { name = "macos-arm64", subdir = "osx-arm64", macos = "14.0" }]
+platforms = ["linux-64", { name = "macos-arm64", platform = "osx-arm64", macos = "14.0" }]
 version = "0.1.0"
 requires-pixi = ">=0.82.1"
 

@@ -57,6 +57,8 @@ cmd = "test -n \"$BS_PROFILE\" || (echo 'BS_PROFILE is not set, e.g. BS_PROFILE=
 # such as CI or a personal development machine.
 BEAMLINE_ACRONYM = "SXN"
 # ENDSTATION_ACRONYM = "TLA"
+REDIS_HOST = "xf29id1-sxn-redis1.nsls2.bnl.gov"
+REDIS_PORT = "6380"
 
 [feature.py311.dependencies]
 python = "3.11.*"

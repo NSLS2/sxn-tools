@@ -1,6 +1,4 @@
-"""Ophyd-Async devices for the SXN (29-ID-1) diagnostic screens.
-
-"""
+"""Ophyd-Async devices for the SXN (29-ID-1) diagnostic screens."""
 
 from typing import Annotated
 

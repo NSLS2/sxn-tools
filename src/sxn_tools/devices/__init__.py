@@ -1,1 +1,1 @@
-"""Ophyd-Async devices for {{ project_name }}."""
+"""Ophyd-Async devices for sxn-tools."""

@@ -1,0 +1,31 @@
+# Collection profile
+
+`sxn_tools.profiles.collection` is the Bluesky profile that starts the RunEngine,
+connects the devices (storage ring and `sxn` optics) and sets up callbacks.
+
+Start it with pixi:
+
+```bash
+pixi run -e terminal start
+```
+
+Add `--mock` to run with simulated devices and metadata, for example on a
+development machine or in CI.
+
+The profile reads these environment variables:
+
+:::{list-table}
+:header-rows: 1
+
+- - Variable
+  - Purpose
+- - `BEAMLINE_ACRONYM` / `ENDSTATION_ACRONYM`
+  - Beamline TLA (required)
+- - `REDIS_HOST`, `REDIS_PORT`
+  - Redis server for the RunEngine metadata
+- - `BLUESKY_JSON_LOG_DIR`
+  - Directory for JSON logs (defaults to `/var/log/bluesky`)
+:::
+
+Tiled subscriptions are currently commented out until the SXN Tiled catalog is
+available.

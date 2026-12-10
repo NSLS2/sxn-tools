@@ -1,8 +1,5 @@
 """Ophyd-Async devices for the SXN (29-ID-1) diagnostic screens.
 
-The screens are inserted by MDrive stepper axes defined in the
-``xf29id1-inst-ioc1`` mdrive IOCs of ``NSLS2/ioc_host_vars``. Axis PVs follow
-``<prefix>-Ax:<axis>}Mtr``, e.g. ``XF:29ID1-OP{Diag:M1-Ax:YaG}Mtr``.
 """
 
 from typing import Annotated

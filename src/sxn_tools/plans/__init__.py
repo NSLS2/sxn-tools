@@ -1,1 +1,1 @@
-"""Bluesky plans for {{ project_name }}."""
+"""Bluesky plans for sxn-tools."""

@@ -6,7 +6,7 @@ connects the devices (storage ring and `sxn` optics) and sets up callbacks.
 Start it with pixi:
 
 ```bash
-pixi run -e terminal start
+BS_PROFILE=collection pixi run -e terminal start
 ```
 
 Add `--mock` to run with simulated devices and metadata, for example on a

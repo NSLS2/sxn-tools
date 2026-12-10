@@ -116,8 +116,12 @@ jobs:
           BS_PROFILE: ${{ matrix.profile }}
           BEAMLINE_ACRONYM: TST
           QT_QPA_PLATFORM: offscreen
+          # Stream output as it happens instead of in one block at exit
+          PYTHONUNBUFFERED: "1"
         # `start` runs `ipython -i`, which reports profile errors but still exits 0, so
-        # the check fed to the interactive prompt exits 1 if the profile raised.
+        # the check fed to the interactive prompt exits 1 if the profile raised. It also
+        # ends the output with a newline; otherwise GitHub's log viewer can show the
+        # trailing prompt chunk twice.
         run: |
-          echo 'import os, sys; sys.stdout.flush(); os._exit(1 if hasattr(sys, "last_value") else 0)' \
+          echo 'import os, sys; failed = hasattr(sys, "last_value"); print("\nProfile failed to load" if failed else "\nProfile loaded successfully", flush=True); os._exit(int(failed))' \
             | pixi run --as-is -e "$PIXI_ENVIRONMENT" start --mock

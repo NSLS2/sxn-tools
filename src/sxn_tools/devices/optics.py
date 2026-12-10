@@ -17,7 +17,7 @@ from ophyd_async.epics.motor import Motor
 
 
 def _axis(prefix: str, axis: str) -> str:
-    return f"{prefix}Ax:{axis}"
+    return f"{prefix}Ax:{axis}}}Mtr"
 
 
 class ScaledEncoder(StandardReadable):

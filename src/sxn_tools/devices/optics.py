@@ -53,6 +53,7 @@ class FivePointMirror(StandardReadable):
         self.ry = Motor(ax("Ry"))  # pitch
         self.rz = Motor(ax("Rz"))  # roll
         self.ry_fine = Motor(ax("Ryf"))
+        self.add_readables([child for _, child in self.children()])
         super().__init__(name=name)
 
 

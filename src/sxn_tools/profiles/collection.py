@@ -171,7 +171,6 @@ with init_devices(mock=MOCK, timeout=2.0, on_connect_hook=print_connection_statu
     storage_ring = NSLS2StorageRing()
 
     # PPS shutters on the SXN (29-ID-1) branch, served by the shared 29-ID EPS IOC
-    # (see NSLS2/ioc_host_vars xf/ari/xf29id2-inst-ioc1/plc1.yml)
     fe_shutter = PPSShutter("XF:29IDA-PPS{Sh:FE}")
     l1_s1_shutter = PPSShutter("XF:29ID1-PPS{L1-S1}")
     l1_s3_shutter = PPSShutter("XF:29ID1-PPS:2{L1-S3}")

@@ -51,3 +51,27 @@ RE(bps.mv(sxn.foe.m1.ry, 0.5))
 ```
 
 Pass `mock=True` to `init_devices` to work without EPICS.
+
+# Diagnostic screens
+
+`sxn_tools.devices.motors` provides `DiagnosticScreen`, built on
+`nslsii.ophyd_async.devices.MotorizedStage`, for screens with a YAG (`yag`, `YaG`) and a
+multilayer (`ml`, `ML`) axis: Diag 1, M1, M2 and the branch 2 exit slit diagnostic.
+Each axis is an MDrive stepper with PV `<prefix>-Ax:<axis>}Mtr`, for example
+`XF:29ID1-OP{Diag:M1-Ax:YaG}Mtr`.
+
+`M3Diagnostic` groups each branch's M3 screens (`yag`, `ml`) with its absorber
+diagnostic element (`absorber`, `{Diag:Abs-Ax:E}`). It takes the branch system prefix,
+e.g. `M3Diagnostic("XF:29ID1-OP:1")`.
+
+Single-axis devices (the branch 1 exit slit YAG and PA Rz) are plain
+`ophyd_async.epics.motor.Motor` instances in the collection profile.
+
+```python
+from sxn_tools.devices.motors import DiagnosticScreen
+
+with init_devices():
+    m1_diag = DiagnosticScreen("XF:29ID1-OP{Diag:M1")
+
+RE(bps.mv(m1_diag.yag, 10))
+```

@@ -26,6 +26,24 @@ tiled-client = ">=0.2.22,<0.3"
 [pypi-dependencies]
 sxn-tools = { path = ".", editable = true }
 
+# Run the GitHub Actions workflows locally with act (https://github.com/nektos/act).
+# act itself is not provided by pixi; install it separately, e.g. `brew install act`.
+[tasks.act-lint]
+cmd = "act pull_request -W .github/workflows/ci.yml -j lint"
+description = "Run the CI lint job locally with act"
+
+[tasks.act-tests]
+cmd = "act pull_request -W .github/workflows/ci.yml -j unit-tests"
+description = "Run the CI unit test jobs locally with act"
+
+[tasks.act-docs]
+cmd = "act pull_request -W .github/workflows/docs.yml -j build"
+description = "Run the docs build job locally with act (use `pixi run docs` to get the HTML)"
+
+[tasks.act-all]
+depends-on = ["act-lint", "act-tests", "act-docs"]
+description = "Run all CI and docs jobs locally with act"
+
 [feature.qs.dependencies]
 bluesky-httpserver = ">=0.0.14, <0.1.0"
 bluesky-queueserver = ">=0.0.27, <0.1.0"

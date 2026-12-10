@@ -1,3 +1,4 @@
--P ubuntu-latest=catthehacker/ubuntu:act-latest
---container-architecture linux/amd64
---artifact-server-path /tmp/act-artifacts
+# Run jobs directly on this machine: the linux/amd64 container images crash in
+# setup-pixi on Apple Silicon. To use Docker instead, run act with
+# `-P ubuntu-latest=catthehacker/ubuntu:act-latest --container-architecture linux/amd64`.
+-P ubuntu-latest=-self-hosted

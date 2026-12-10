@@ -36,6 +36,7 @@ from tiled.client import from_uri, simple
 
 import sxn_tools
 from sxn_tools.devices.motors import DiagnosticScreen, M3Diagnostic
+from sxn_tools.devices.optics import SxnOptics
 
 # Have ophyd-async keep detector state constant when not explicitly overridden
 os.environ["OPHYD_ASYNC_PRESERVE_DETECTOR_STATE"] = "YES"
@@ -218,6 +219,9 @@ with init_devices(mock=MOCK, timeout=2.0, on_connect_hook=print_connection_statu
         ADWriterFactory.hdf(path_provider),
         driver_cls=VimbaDriverIO,
     )
+
+    # SXN optics: common FOE (M1, M2, grating) and SXN branch (M3, exit slit)
+    sxn = SxnOptics()
 
 # Subscribe the best effort callback
 bec = BestEffortCallback()

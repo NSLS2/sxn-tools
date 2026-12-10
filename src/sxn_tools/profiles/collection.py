@@ -195,7 +195,7 @@ with init_devices(mock=MOCK, timeout=2.0, on_connect_hook=print_connection_statu
     # Aliased "2-pa-rz" in the IOC, but its PV is on the OP:1 system
     pa_rz = Motor("XF:29ID1-OP:1{PA:1-Ax:Rz}Mtr")
 
-    # ADVimba cameras (see NSLS2/ioc_host_vars xf/sxn/xf29id1-cam-ioc1)
+    # ADVimba cameras
     cam_a_1 = ContAcqDetector[VimbaDriverIO](
         "XF:29ID1-BI{RG:A-Cam:1}",
         ADWriterFactory.hdf(path_provider),

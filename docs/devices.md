@@ -23,35 +23,18 @@ flowchart LR
 
 ## Axis types
 
-:::{list-table}
-:header-rows: 1
-
-- - Type
-  - Implementation
-- - Stepper, piezo, virtual (pseudo) axis
-  - `ophyd_async.epics.motor.Motor`
-- - Scaled encoder (`*e` axes)
-  - `ScaledEncoder`, read-only readback
-:::
+| Type | Implementation |
+|---|---|
+| Stepper, piezo, virtual (pseudo) axis | `ophyd_async.epics.motor.Motor` |
+| Scaled encoder (`*e` axes) | `ScaledEncoder`, read-only readback |
 
 ## Components
 
-:::{list-table}
-:header-rows: 1
-
-- - Class
-  - Used for
-  - Axes
-- - `FivePointMirror`
-  - M1, M3
-  - `x1`, `x2`, `y1`, `y2`, `y3`; virtual `x`, `y`, `rx`, `ry`, `rz`; piezo `ry_fine`
-- - `SineBarMirror`
-  - M2, grating
-  - `rx_sinebar`, `x`, `rx_fine` (piezo); encoders `rx_enc`, `x_enc`
-- - `ExitSlit`
-  - Exit slit
-  - `h_x`, `h_gap`, `v_gap`; encoders `h_x_enc`, `h_gap_enc`, `v_gap_enc`
-:::
+| Class | Used for | Axes |
+|---|---|---|
+| `FivePointMirror` | M1, M3 | `x1`, `x2`, `y1`, `y2`, `y3`; virtual `x`, `y`, `rx`, `ry`, `rz`; piezo `ry_fine` |
+| `SineBarMirror` | M2, grating | `rx_sinebar`, `x`, `rx_fine` (piezo); encoders `rx_enc`, `x_enc` |
+| `ExitSlit` | Exit slit | `h_x`, `h_gap`, `v_gap`; encoders `h_x_enc`, `h_gap_enc`, `v_gap_enc` |
 
 ## Usage
 

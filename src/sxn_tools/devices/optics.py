@@ -88,6 +88,7 @@ class ExitSlit(StandardReadable):
         self.h_x_enc = ScaledEncoder(ax("HXe"))
         self.h_gap_enc = ScaledEncoder(ax("HGape"))
         self.v_gap_enc = ScaledEncoder(ax("VGape"))
+        self.add_readables([child for _, child in self.children()])
         super().__init__(name=name)
 
 

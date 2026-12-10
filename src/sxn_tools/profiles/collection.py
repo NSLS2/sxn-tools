@@ -28,6 +28,8 @@ from nslsii.utils import (
     print_version_info,
 )
 from ophyd_async.core import init_devices, print_connection_status
+from ophyd_async.epics.adcore import ADWriterFactory, ContAcqDetector
+from ophyd_async.epics.advimba import VimbaDriverIO
 from redis_json_dict.redis_json_dict import RedisJSONDict
 from tiled.client import from_uri, simple
 
@@ -165,6 +167,28 @@ print("\nInitializing devices...\n")
 with init_devices(mock=MOCK, timeout=2.0, on_connect_hook=print_connection_status):
     # Storage ring device that provides ops mode and beam current information
     storage_ring = NSLS2StorageRing()
+
+    # ADVimba cameras (see NSLS2/ioc_host_vars xf/sxn/xf29id1-cam-ioc1)
+    cam_a_1 = ContAcqDetector[VimbaDriverIO](
+        "XF:29ID1-BI{RG:A-Cam:1}",
+        ADWriterFactory.hdf(path_provider),
+        driver_cls=VimbaDriverIO,
+    )
+    cam_a_2 = ContAcqDetector[VimbaDriverIO](
+        "XF:29ID1-BI{RG:A-Cam:2}",
+        ADWriterFactory.hdf(path_provider),
+        driver_cls=VimbaDriverIO,
+    )
+    cam_a_3 = ContAcqDetector[VimbaDriverIO](
+        "XF:29ID1-BI{RG:A-Cam:3}",
+        ADWriterFactory.hdf(path_provider),
+        driver_cls=VimbaDriverIO,
+    )
+    cam_b_8 = ContAcqDetector[VimbaDriverIO](
+        "XF:29ID1-BI{RG:B-Cam:8}",
+        ADWriterFactory.hdf(path_provider),
+        driver_cls=VimbaDriverIO,
+    )
 
 # Subscribe the best effort callback
 bec = BestEffortCallback()

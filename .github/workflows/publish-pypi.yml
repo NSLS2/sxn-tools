@@ -47,6 +47,8 @@ jobs:
   pypi-publish:
     name: upload release to PyPI
     needs: build
+    # Trusted publishing needs GitHub's OIDC; skip under act
+    if: ${{ github.actor != 'nektos/act' }}
     runs-on: ubuntu-latest
     environment: pypi
     permissions:

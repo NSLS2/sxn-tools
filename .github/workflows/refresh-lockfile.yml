@@ -35,6 +35,7 @@ jobs:
             >> "$RUNNER_TEMP/diff.md"
 
       - name: Create Pull Request
+        if: ${{ github.actor != 'nektos/act' }}
         uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
           commit-message: "Update pixi lockfile"

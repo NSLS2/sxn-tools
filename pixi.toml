@@ -27,17 +27,19 @@ tiled-client = ">=0.2.22,<0.3"
 sxn-tools = { path = ".", editable = true }
 
 # Run the GitHub Actions workflows locally with act (https://github.com/nektos/act).
+# Jobs run on the host (-self-hosted): the linux/amd64 container images crash in
+# setup-pixi on Apple Silicon, and act ignores host-mode platforms in a project .actrc.
 # act itself is not provided by pixi; install it separately, e.g. `brew install act`.
 [tasks.act-lint]
-cmd = "act pull_request -W .github/workflows/ci.yml -j lint"
+cmd = "act -P ubuntu-latest=-self-hosted pull_request -W .github/workflows/ci.yml -j lint"
 description = "Run the CI lint job locally with act"
 
 [tasks.act-tests]
-cmd = "act pull_request -W .github/workflows/ci.yml -j unit-tests"
+cmd = "act -P ubuntu-latest=-self-hosted pull_request -W .github/workflows/ci.yml -j unit-tests"
 description = "Run the CI unit test jobs locally with act"
 
 [tasks.act-docs]
-cmd = "act pull_request -W .github/workflows/docs.yml -j build"
+cmd = "act -P ubuntu-latest=-self-hosted pull_request -W .github/workflows/docs.yml -j build"
 description = "Run the docs build job locally with act (use `pixi run docs` to get the HTML)"
 
 [tasks.act-all]

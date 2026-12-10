@@ -71,8 +71,8 @@ upload the result as a `docs-html` artifact for inspection.
 ### Running CI locally
 
 The GitHub Actions workflows can be run with [act](https://github.com/nektos/act)
-(install it separately, e.g. `brew install act`). Jobs run directly on your machine
-(see `.actrc`) because the Linux container images crash in `setup-pixi` on Apple
+(install it separately, e.g. `brew install act`). The tasks run jobs directly on your
+machine (`-P ubuntu-latest=-self-hosted`) because the Linux container images crash in `setup-pixi` on Apple
 Silicon; `setup-pixi` is pointed at a temporary directory so your `~/.pixi` is left
 untouched. Steps that need GitHub services (artifact upload, Pages deployment, PyPI
 publishing, lockfile PR creation) are skipped under act.

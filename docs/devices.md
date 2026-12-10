@@ -2,8 +2,9 @@
 
 `sxn_tools.devices.optics` provides ophyd-async devices for the SXN optics. The
 layout follows the *Motion axis summary* of the actuator/controller list: axes are
-grouped per optical component, and every axis PV is
-`<component prefix>Ax:<axis>`, for example `XF:29ID1-OP:1{Mir:1}Ax:X1`.
+grouped per optical component. Most axis PVs use `<component prefix>Ax:<axis>`,
+for example `XF:29ID1-OP:1{Mir:1}Ax:X1`. The nanoISM exit slit's `h_x` motor
+uses `XF:29ID1-OP:1{Slt:1-Ax:HX}Mtr`.
 
 ## Structure
 

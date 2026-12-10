@@ -1,8 +1,9 @@
 """Ophyd-Async devices for the SXN (29-ID-1) beamline optics.
 
 The layout follows the ``Motion axis summary`` sheet of the actuator/controller
-list. Every axis PV is ``<component prefix>Ax:<axis>``, e.g.
-``XF:29ID1-OP:1{Mir:1}Ax:X1``. Axes are grouped per optical component:
+list. Most axis PVs use ``<component prefix>Ax:<axis>``, e.g.
+``XF:29ID1-OP:1{Mir:1}Ax:X1``. The nanoISM exit slit's HX motor uses
+``XF:29ID1-OP:1{Slt:1-Ax:HX}Mtr``. Axes are grouped per optical component:
 
 * steppers and piezos are :class:`~ophyd_async.epics.motor.Motor` records,
 * ``*e`` axes are read-only scaled encoders (:class:`ScaledEncoder`),
@@ -80,9 +81,9 @@ class ExitSlit(StandardReadable):
     Used for the SXN exit slit (both nanoISM and future configurations).
     """
 
-    def __init__(self, prefix: str, name: str = ""):
+    def __init__(self, prefix: str, name: str = "", *, hx_motor_pv: str | None = None):
         ax = lambda a: _axis(prefix, a)  # noqa: E731
-        self.h_x = Motor(ax("HX"))
+        self.h_x = Motor(ax("HX") if hx_motor_pv is None else hx_motor_pv)
         self.h_gap = Motor(ax("HGap"))
         self.v_gap = Motor(ax("VGap"))
         self.h_x_enc = ScaledEncoder(ax("HXe"))
@@ -109,7 +110,9 @@ class SxnBranch(StandardReadable):
         # The nanoISM M3 piezo is on OP:1; the "future" one is on OP:2
         self.m3 = FivePointMirror(f"{prefix}{{Mir:3}}")
         self.m3_future_ry_fine = Motor(_axis("XF:29ID1-OP:2{Mir:3}", "Ryf"))
-        self.exit_slit = ExitSlit(f"{prefix}{{Slt:1}}")
+        self.exit_slit = ExitSlit(
+            f"{prefix}{{Slt:1}}", hx_motor_pv=f"{prefix}{{Slt:1-Ax:HX}}Mtr"
+        )
         self.exit_slit_future = ExitSlit("XF:29ID1-OP:2{Slt:1}")
         super().__init__(name=name)
 

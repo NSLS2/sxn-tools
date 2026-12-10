@@ -193,14 +193,6 @@ extend-ignore-names = ["RE"]
 root_package = "sxn_tools"
 
 [[tool.importlinter.contracts]]
-<<<<<<< before updating
-name = "Library layering (profiles are unconstrained)"
-type = "layers"
-layers = [
-  "sxn_tools.plans",
-  "sxn_tools.devices",
-]
-=======
 name = "Layered architecture: utils -> devices -> plans -> profiles"
 type = "layers"
 # Higher layers may import from lower layers, but not vice versa.
@@ -212,4 +204,3 @@ layers = [
   "utils",
 ]
 containers = ["sxn_tools"]
->>>>>>> after updating

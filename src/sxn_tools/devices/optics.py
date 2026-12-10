@@ -1,4 +1,4 @@
-"""Ophyd-Async devices for the SXN/ARI beamline optics.
+"""Ophyd-Async devices for the SXN (29-ID-1) beamline optics.
 
 The layout follows the ``Motion axis summary`` sheet of the actuator/controller
 list. Every axis PV is ``<component prefix>Ax:<axis>``, e.g.
@@ -90,71 +90,21 @@ class ExitSlit(StandardReadable):
         super().__init__(name=name)
 
 
-class AriHorizontalExitSlit(StandardReadable):
-    """ARI horizontal exit slit: X, gap, roll and encoders."""
-
-    def __init__(self, prefix: str, name: str = ""):
-        ax = lambda a: _axis(prefix, a)  # noqa: E731
-        self.x = Motor(ax("HX"))
-        self.gap = Motor(ax("HGap"))
-        self.rz = Motor(ax("HRz"))
-        self.x_enc = ScaledEncoder(ax("HXe"))
-        self.gap_enc = ScaledEncoder(ax("HGape"))
-        self.rz_enc = ScaledEncoder(ax("HRze"))
-        super().__init__(name=name)
-
-
-class AriVerticalExitSlit(StandardReadable):
-    """ARI vertical exit slit: gap, roll and encoders."""
-
-    def __init__(self, prefix: str, name: str = ""):
-        ax = lambda a: _axis(prefix, a)  # noqa: E731
-        self.gap = Motor(ax("VGap"))
-        self.rz = Motor(ax("VRz"))
-        self.gap_enc = ScaledEncoder(ax("VGape"))
-        self.rz_enc = ScaledEncoder(ax("VRze"))
-        super().__init__(name=name)
-
-
-class AriM3(StandardReadable):
-    """ARI M3: X stepper, encoder-only pitch/roll and a fine pitch piezo."""
-
-    def __init__(self, prefix: str, name: str = ""):
-        ax = lambda a: _axis(prefix, a)  # noqa: E731
-        self.x = Motor(ax("X"))
-        self.x_enc = ScaledEncoder(ax("Xe"))
-        self.ry_enc = ScaledEncoder(ax("Rye"))
-        self.rz_enc = ScaledEncoder(ax("Rze"))
-        self.ry_fine = Motor(ax("Ryf"))
-        super().__init__(name=name)
-
-
-class AriM4(StandardReadable):
-    """ARI M4 (RIXS or ARPES branch): three Y steppers with virtual axes."""
-
-    def __init__(self, prefix: str, name: str = "", piezo_axis: str = "Rxf"):
-        ax = lambda a: _axis(prefix, a)  # noqa: E731
-        self.y1 = Motor(ax("Y1"))
-        self.y2 = Motor(ax("Y2"))
-        self.y3 = Motor(ax("Y3"))
-        # Virtual axes
-        self.y = Motor(ax("Y"))
-        self.rx = Motor(ax("Rx"))  # pitch
-        self.rz = Motor(ax("Rz"))  # roll
-        # The ARPES piezo is listed as axis ``Ryf`` in the controller sheet
-        # although it is named "Rx Fine".
-        self.rx_fine = Motor(ax(piezo_axis))
-        super().__init__(name=name)
-
-
-class SxnOptics(StandardReadable):
-    """All SXN (29ID1) optics."""
+class SxnFoe(StandardReadable):
+    """First Optical Enclosure (FOE) optics, common section: M1, M2 and grating."""
 
     def __init__(self, prefix: str = "XF:29ID1-OP:1", name: str = ""):
         self.m1 = FivePointMirror(f"{prefix}{{Mir:1}}")
         self.m2 = SineBarMirror(f"{prefix}{{Mir:2}}")
         self.grating = SineBarMirror(f"{prefix}{{Mir:Grt}}")
-        # nanoISM M3 piezo is on OP:1; the "future" one is on OP:2
+        super().__init__(name=name)
+
+
+class SxnBranch(StandardReadable):
+    """SXN optics downstream of the FOE: M3 and the exit slit."""
+
+    def __init__(self, prefix: str = "XF:29ID1-OP:1", name: str = ""):
+        # The nanoISM M3 piezo is on OP:1; the "future" one is on OP:2
         self.m3 = FivePointMirror(f"{prefix}{{Mir:3}}")
         self.m3_future_ry_fine = Motor(_axis("XF:29ID1-OP:2{Mir:3}", "Ryf"))
         self.exit_slit = ExitSlit(f"{prefix}{{Slt:1}}")
@@ -162,16 +112,10 @@ class SxnOptics(StandardReadable):
         super().__init__(name=name)
 
 
-class AriOptics(StandardReadable):
-    """All ARI (29ID2) optics."""
+class SxnOptics(StandardReadable):
+    """All SXN (29-ID-1) optics: the common FOE followed by the SXN branch."""
 
-    def __init__(self, prefix: str = "XF:29ID2-OP:1", name: str = ""):
-        self.m1 = FivePointMirror(f"{prefix}{{Mir:1}}")
-        self.m2 = SineBarMirror(f"{prefix}{{Mir:2}}")
-        self.grating = SineBarMirror(f"{prefix}{{Mir:Grt}}")
-        self.exit_slit_h = AriHorizontalExitSlit(f"{prefix}{{Slt:H}}")
-        self.exit_slit_v = AriVerticalExitSlit(f"{prefix}{{Slt:V}}")
-        self.m3 = AriM3(f"{prefix}{{Mir:3}}")
-        self.m4_rixs = AriM4("XF:29ID2D-OP:1{Mir:4}")
-        self.m4_arpes = AriM4("XF:29ID2D-OP:2{Mir:4}", piezo_axis="Ryf")
+    def __init__(self, name: str = ""):
+        self.foe = SxnFoe()
+        self.branch = SxnBranch()
         super().__init__(name=name)

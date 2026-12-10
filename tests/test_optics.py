@@ -1,7 +1,7 @@
 from ophyd_async.core import Device, init_devices
 from ophyd_async.epics.motor import Motor
 
-from sxn_tools.devices.optics import AriOptics, ScaledEncoder, SxnOptics
+from sxn_tools.devices.optics import ScaledEncoder, SxnBranch, SxnFoe, SxnOptics
 
 
 def _count(dev: Device) -> tuple[int, int]:
@@ -17,20 +17,17 @@ def _count(dev: Device) -> tuple[int, int]:
     return motors, encoders
 
 
-def test_sxn_axis_counts_match_controller_sheet():
+def test_axis_counts_match_controller_sheet():
+    # FOE: M1 (11) + M2 (3) + grating (3) motors; 4 encoders
+    assert _count(SxnFoe()) == (17, 4)
+    # Branch: M3 (11) + future piezo (1) + 2 exit slits (6); 6 encoders
+    assert _count(SxnBranch()) == (18, 6)
     # 20 steppers + 5 piezos + 10 virtual; 10 encoders
     assert _count(SxnOptics()) == (35, 10)
-
-
-def test_ari_axis_counts_match_controller_sheet():
-    # 21 steppers + 6 piezos + 11 virtual; 12 encoders
-    assert _count(AriOptics()) == (38, 12)
 
 
 async def test_mock_connect_and_names():
     async with init_devices(mock=True):
         sxn = SxnOptics()
-        ari = AriOptics()
-    assert sxn.m1.x1.name == "sxn-m1-x1"
-    assert ari.m4_arpes.rx_fine.name == "ari-m4_arpes-rx_fine"
-    assert await sxn.m1.x1.user_setpoint.get_value() == 0.0
+    assert sxn.foe.m1.x1.name == "sxn-foe-m1-x1"
+    assert await sxn.foe.m1.x1.user_setpoint.get_value() == 0.0

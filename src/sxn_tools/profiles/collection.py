@@ -177,8 +177,7 @@ with init_devices(mock=MOCK, timeout=2.0, on_connect_hook=print_connection_statu
     l1_s3_shutter = PPSShutter("XF:29ID1-PPS:2{L1-S3}")
     l1_s5_shutter = PPSShutter("XF:29ID1-PPS:1{L1-S5}")
 
-    # Four-blade slits on MDrive steppers (see NSLS2/ioc_host_vars
-    # xf/sxn/xf29id1-inst-ioc1/mdrive-*.yml); :1 and :2 are the two SXN branches
+    # Four-blade slits on MDrive steppers; :1 and :2 are the two SXN branches
     m1_slits = Slits("XF:29ID1-OP{Slt:M1-Ax:")
     m2_slits = Slits("XF:29ID1-OP{Slt:M2-Ax:")
     m3_slits_1 = Slits("XF:29ID1-OP:1{Slt:M3-Ax:")

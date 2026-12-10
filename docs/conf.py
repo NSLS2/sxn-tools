@@ -31,6 +31,7 @@ autodoc2_packages = [
     },
 ]
 autodoc2_render_plugin = "myst"
+autodoc2_docstring_parser_regexes = [(r".*", "rst")]
 
 intersphinx_mapping = {
     "python": ("https://docs.python.org/3", None),

@@ -18,7 +18,7 @@ from bluesky_tiled_plugins import TiledWriter
 from IPython.core.getipython import get_ipython
 from IPython.terminal.interactiveshell import TerminalInteractiveShell
 from nslsii import configure_bluesky_json_logging
-from nslsii.ophyd_async.devices import NSLS2StorageRing
+from nslsii.ophyd_async.devices import NSLS2StorageRing, PPSShutter, Slits
 from nslsii.ophyd_async.providers import NSLS2PathProvider
 from nslsii.suspenders import BeamCurrentSuspender
 from nslsii.utils import (
@@ -30,10 +30,12 @@ from nslsii.utils import (
 from ophyd_async.core import init_devices, print_connection_status
 from ophyd_async.epics.adcore import ADWriterFactory, ContAcqDetector
 from ophyd_async.epics.advimba import VimbaDriverIO
+from ophyd_async.epics.motor import Motor
 from redis_json_dict.redis_json_dict import RedisJSONDict
 from tiled.client import from_uri, simple
 
 import sxn_tools
+from sxn_tools.devices.motors import DiagnosticScreen, M3Diagnostic
 
 # Have ophyd-async keep detector state constant when not explicitly overridden
 os.environ["OPHYD_ASYNC_PRESERVE_DETECTOR_STATE"] = "YES"
@@ -168,7 +170,32 @@ with init_devices(mock=MOCK, timeout=2.0, on_connect_hook=print_connection_statu
     # Storage ring device that provides ops mode and beam current information
     storage_ring = NSLS2StorageRing()
 
-    # ADVimba cameras (see NSLS2/ioc_host_vars xf/sxn/xf29id1-cam-ioc1)
+    # PPS shutters on the SXN (29-ID-1) branch, served by the shared 29-ID EPS IOC
+    fe_shutter = PPSShutter("XF:29IDA-PPS{Sh:FE}")
+    l1_s1_shutter = PPSShutter("XF:29ID1-PPS{L1-S1}")
+    l1_s3_shutter = PPSShutter("XF:29ID1-PPS:2{L1-S3}")
+    l1_s5_shutter = PPSShutter("XF:29ID1-PPS:1{L1-S5}")
+
+    # Four-blade slits on MDrive steppers; :1 and :2 are the two SXN branches
+    m1_slits = Slits("XF:29ID1-OP{Slt:M1-Ax:")
+    m2_slits = Slits("XF:29ID1-OP{Slt:M2-Ax:")
+    m3_slits_1 = Slits("XF:29ID1-OP:1{Slt:M3-Ax:")
+    m3_slits_2 = Slits("XF:29ID1-OP:2{Slt:M3-Ax:")
+
+    # Diagnostic screens on MDrive steppers
+    diag_1 = DiagnosticScreen("XF:29ID1-OP{Diag:1")
+    m1_diag = DiagnosticScreen("XF:29ID1-OP{Diag:M1")
+    m2_diag = DiagnosticScreen("XF:29ID1-OP{Diag:M2")
+    m3_diag_1 = M3Diagnostic("XF:29ID1-OP:1{Diag:")
+    m3_diag_2 = M3Diagnostic("XF:29ID1-OP:2{Diag:")
+    exit_slit_diag_2 = DiagnosticScreen("XF:29ID1-OP:2{Diag:Slt")
+
+    # Single MDrive axes
+    exit_slit_diag_1_yag = Motor("XF:29ID1-OP:1{Diag:Slt-Ax:YaG}Mtr")
+    # Aliased "2-pa-rz" in the IOC, but its PV is on the OP:1 system
+    pa_rz = Motor("XF:29ID1-OP:1{PA:1-Ax:Rz}Mtr")
+
+    # ADVimba cameras
     cam_a_1 = ContAcqDetector[VimbaDriverIO](
         "XF:29ID1-BI{RG:A-Cam:1}",
         ADWriterFactory.hdf(path_provider),

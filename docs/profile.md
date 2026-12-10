@@ -1,7 +1,8 @@
 # Collection profile
 
 `sxn_tools.profiles.collection` is the Bluesky profile that starts the RunEngine,
-connects the devices (storage ring and `sxn` optics) and sets up callbacks.
+connects the devices (storage ring, PPS shutters, slits, diagnostic screens, cameras,
+mirrors, grating and exit slits) and sets up callbacks.
 
 Start it with pixi:
 

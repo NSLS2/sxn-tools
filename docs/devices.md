@@ -62,7 +62,7 @@ Each axis is an MDrive stepper with PV `<prefix>-Ax:<axis>}Mtr`, for example
 
 `M3Diagnostic` groups each branch's M3 screens (`yag`, `ml`) with its absorber
 diagnostic element (`absorber`, `{Diag:Abs-Ax:E}`). It takes the branch system prefix,
-e.g. `M3Diagnostic("XF:29ID1-OP:1")`.
+e.g. `M3Diagnostic("XF:29ID1-OP:1{Diag:")`.
 
 Single-axis devices (the branch 1 exit slit YAG and PA Rz) are plain
 `ophyd_async.epics.motor.Motor` instances in the collection profile.

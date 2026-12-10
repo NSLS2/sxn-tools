@@ -1,3 +1,84 @@
-# sxn_tools
+# sxn-tools
 
-Tools for NSLS-II SXN Beamline
+Tools for the NSLS-II SXN (29-ID-1) beamline: ophyd-async devices, Bluesky plans and
+the beamline collection profile.
+
+[![CI](https://github.com/NSLS2/sxn-tools/actions/workflows/ci.yml/badge.svg)](https://github.com/NSLS2/sxn-tools/actions/workflows/ci.yml)
+[![Docs](https://github.com/NSLS2/sxn-tools/actions/workflows/docs.yml/badge.svg)](https://nsls2.github.io/sxn-tools/)
+
+**Documentation:** <https://nsls2.github.io/sxn-tools/>
+
+## Repository layout
+
+| Path | Contents |
+| --------------------------------- | ---------------------------------------------- |
+| `src/sxn_tools/devices/` | ophyd-async devices |
+| `src/sxn_tools/plans/` | Bluesky plans |
+| `src/sxn_tools/profiles/` | Bluesky profiles (e.g. `collection.py`) |
+| `tests/` | Unit tests |
+| `docs/` | Sphinx documentation sources |
+
+## Getting started
+
+The environment is managed with [pixi](https://pixi.sh). Install it, clone the
+repository and list the available tasks:
+
+```bash
+git clone https://github.com/NSLS2/sxn-tools.git
+cd sxn-tools
+pixi task list
+```
+
+### Start the collection profile
+
+```bash
+BS_PROFILE=collection pixi run start
+```
+
+Add `--mock` to run with simulated devices and metadata (no beamline access needed):
+
+```bash
+BS_PROFILE=collection pixi run start --mock
+```
+
+`BEAMLINE_ACRONYM` (`SXN`), `REDIS_HOST` and `REDIS_PORT` are preset in `pixi.toml`;
+see the [profile documentation](https://nsls2.github.io/sxn-tools/profile.html) for
+details.
+
+### Queueserver
+
+```bash
+pixi run -e qs qs-backend   # RE Manager using the collection profile
+pixi run -e qs qs-server    # HTTP server on localhost:60610
+```
+
+## Development
+
+| Task | Description |
+| -------------------------- | -------------------------------------------- |
+| `pixi run tests` | Run the unit tests with coverage |
+| `pixi run lint` | Run all pre-commit checks |
+| `pixi run docs` | Build the HTML docs into `docs/_build/html` |
+| `pixi run docs-live` | Serve the docs with live reload |
+| `pixi run update-template` | Update from the copier template |
+
+### Documentation
+
+The docs are built with Sphinx and published to GitHub Pages by the `Docs` workflow
+on every push to `main`. Pull requests build the docs (warnings are errors) and
+upload the result as a `docs-html` artifact for inspection.
+
+### Running CI locally
+
+The GitHub Actions workflows can be run with [act](https://github.com/nektos/act)
+(requires Docker); settings are in `.actrc`. Steps that need GitHub services (Pages
+deployment, PyPI publishing, lockfile PR creation) are skipped under act.
+
+```bash
+act pull_request -W .github/workflows/ci.yml
+act pull_request -W .github/workflows/docs.yml -j build
+```
+
+## License
+
+BSD-3-Clause, see [LICENSE](LICENSE).

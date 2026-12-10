@@ -70,6 +70,7 @@ class SineBarMirror(StandardReadable):
         self.rx_fine = Motor(ax("Rxf"))
         self.x = Motor(ax("X"))
         self.x_enc = ScaledEncoder(ax("Xe"))
+        self.add_readables([child for _, child in self.children()])
         super().__init__(name=name)
 
 

@@ -71,13 +71,18 @@ upload the result as a `docs-html` artifact for inspection.
 ### Running CI locally
 
 The GitHub Actions workflows can be run with [act](https://github.com/nektos/act)
-(requires Docker); settings are in `.actrc`. Steps that need GitHub services (Pages
-deployment, PyPI publishing, lockfile PR creation) are skipped under act.
+(install it separately, e.g. `brew install act`). The tasks run jobs directly on your
+machine (`-P ubuntu-latest=-self-hosted`) because the Linux container images crash in `setup-pixi` on Apple
+Silicon; `setup-pixi` is pointed at a temporary directory so your `~/.pixi` is left
+untouched. Steps that need GitHub services (artifact upload, Pages deployment, PyPI
+publishing, lockfile PR creation) are skipped under act.
 
-```bash
-act pull_request -W .github/workflows/ci.yml
-act pull_request -W .github/workflows/docs.yml -j build
-```
+| Task | Description |
+| --------------------- | ----------------------------------------------------- |
+| `pixi run act-lint` | Run the CI lint job |
+| `pixi run act-tests` | Run the CI unit test jobs (Python 3.11, 3.12, 3.13) |
+| `pixi run act-docs` | Run the docs build job (use `pixi run docs` for HTML) |
+| `pixi run act-all` | Run all of the above |
 
 ## License
 

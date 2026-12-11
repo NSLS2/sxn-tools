@@ -25,6 +25,7 @@ jobs:
         uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e # v0.11.3
         with:
           pixi-version: v0.83.0
+          pixi-bin-path: ${{ runner.temp }}/pixi/bin/pixi
           environments: dev
 
       - name: Run pre-commit checks
@@ -55,6 +56,7 @@ jobs:
         uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e # v0.11.3
         with:
           pixi-version: v0.83.0
+          pixi-bin-path: ${{ runner.temp }}/pixi/bin/pixi
           environments: ${{ matrix.environment }}
 
       - name: Run tests

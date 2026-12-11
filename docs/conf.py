@@ -11,7 +11,6 @@ version = ".".join(release.split(".")[:2])
 extensions = [
     "myst_parser",
     "autodoc2",
-    "sphinx.ext.intersphinx",
     "sphinx_copybutton",
     "sphinx_design",
     "sphinxcontrib.mermaid",
@@ -32,10 +31,6 @@ autodoc2_packages = [
 ]
 autodoc2_render_plugin = "myst"
 autodoc2_docstring_parser_regexes = [(r".*", "rst")]
-
-intersphinx_mapping = {
-    "python": ("https://docs.python.org/3", None),
-}
 
 html_theme = "pydata_sphinx_theme"
 html_title = "sxn-tools"

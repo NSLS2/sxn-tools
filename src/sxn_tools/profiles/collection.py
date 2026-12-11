@@ -139,32 +139,30 @@ configure_bluesky_json_logging(
     extra_loggers=["sxn_tools"],
 )
 
+# Set up the Tiled clients for data acquisition and reading based on the environment.
+if not MOCK:
+    # Typically $TLA/raw. Replace with beamline-specific catalog.
+    daq_tiled_catalog = f"{TLA.lower()}/raw"
 
-# MR20261209: Commented out block as Tiled catalog for SXN is not available yet.
-# # Set up the Tiled clients for data acquisition and reading based on the environment.
-# if not MOCK:
-#     # Typically $TLA/raw. Replace with beamline-specific catalog.
-#     daq_tiled_catalog = f"{TLA.lower()}/raw"
+    tiled_writing_client = from_uri(
+        "https://tiled.nsls2.bnl.gov",
+        api_key=os.environ.get(f"TILED_BLUESKY_WRITING_API_KEY_{TLA}", ""),
+    )[daq_tiled_catalog]
 
-#     tiled_writing_client = from_uri(
-#         "https://tiled.nsls2.bnl.gov",
-#         api_key=os.environ.get(f"TILED_BLUESKY_WRITING_API_KEY_{TLA}", ""),
-#     )[daq_tiled_catalog]
+    # Use acquisition qos to prioritize this client's requests for data acquisition
+    tiled_writing_client.context.http_client.headers["tiled-qos"] = "acquisition"
 
-#     # Use acquisition qos to prioritize this client's requests for data acquisition
-#     tiled_writing_client.context.http_client.headers["tiled-qos"] = "acquisition"
-
-#     if ipython is not None and isinstance(ipython, TerminalInteractiveShell):
-#         tiled_reading_client = c = from_uri("https://tiled.nsls2.bnl.gov")[
-#             daq_tiled_catalog
-#         ]
-# else:
-#     tiled_writing_client = tiled_reading_client = c = simple()
+    if ipython is not None and isinstance(ipython, TerminalInteractiveShell):
+        tiled_reading_client = c = from_uri("https://tiled.nsls2.bnl.gov")[
+            daq_tiled_catalog
+        ]
+else:
+    tiled_writing_client = tiled_reading_client = c = simple()
 
 
-# # Subscribe the tiled writer to the RunEngine, buffered so slow writes don't block it
-# tiled_writer = TiledWriter(tiled_writing_client, backup_directory=TILED_BACKUP_ROOT)
-# RE.subscribe(BufferingWrapper(tiled_writer))
+# Subscribe the tiled writer to the RunEngine, buffered so slow writes don't block it
+tiled_writer = TiledWriter(tiled_writing_client, backup_directory=TILED_BACKUP_ROOT)
+RE.subscribe(BufferingWrapper(tiled_writer))
 
 # Set up our default path provider
 path_provider = NSLS2PathProvider(

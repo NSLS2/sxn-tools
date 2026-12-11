@@ -20,6 +20,11 @@ The profile reads these environment variables:
 | `BEAMLINE_ACRONYM` / `ENDSTATION_ACRONYM` | Beamline TLA (required) |
 | `REDIS_HOST`, `REDIS_PORT` | Redis server for the RunEngine metadata |
 | `BLUESKY_JSON_LOG_DIR` | Directory for JSON logs (defaults to `/var/log/bluesky`) |
+| `TILED_BLUESKY_WRITING_API_KEY_<TLA>` | API key for writing runs to Tiled |
 
-Tiled subscriptions are currently commented out until the SXN Tiled catalog is
-available.
+Runs are written to the `<tla>/raw` catalog (`sxn/raw`) on
+`https://tiled.nsls2.bnl.gov`, so starting the profile outside mock mode requires
+that catalog and its writing API key. Runs that fail to write are backed up as JSON
+Lines under `/nsls2/data/<tla>/shared/config/bluesky/tiled_backup`. In interactive
+sessions `c` reads the same catalog. With `--mock`, runs go to a temporary local
+Tiled server instead, which `c` reads.

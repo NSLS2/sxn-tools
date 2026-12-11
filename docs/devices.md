@@ -4,14 +4,17 @@
 `nslsii.ophyd_async.devices.MotorizedStage`. Every axis is a motor record with PV
 `<system>{<component>-Ax:<axis>}Mtr`, for example `XF:29ID1-OP:1{Slt:1-Ax:HX}Mtr`.
 Virtual (pseudo) axes are motor records computed by the controller. Encoder axes (`*e`)
-are read-only signals on the motor record readback (`.RBV`); moving a stage never
-writes to them.
+are read-only motor records. They are declared like motors, as `Encoder` annotations on
+a `MotorizedStageWithEncoders`, but are not stage axes, so moving a stage never writes
+to them. An `Encoder` reads like a motor without a setpoint: its readback (`.RBV`) is the
+reading, and its units (`.EGU`), resolutions (`.MRES`, `.ERES`) and offset (`.OFF`) are
+configuration.
 
 Pass `mock=True` to `init_devices` to work without EPICS.
 
 ## Optics
 
-| Class | Used for | Motor axes | Encoder readbacks |
+| Class | Used for | Motor axes | Encoders |
 |---|---|---|---|
 | `FivePointMirror` | M1, M3 | steppers `x1`, `x2`, `y1`, `y2`, `y3`; virtual `x`, `y`, `rx`, `ry`, `rz`; piezo `ry_fine` | none |
 | `SineBarMirror` | M2, grating | `rx_sinebar`, `x`; piezo `rx_fine` | `rx_enc`, `x_enc` |

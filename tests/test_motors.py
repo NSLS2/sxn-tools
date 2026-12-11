@@ -1,7 +1,7 @@
 import pytest
-from ophyd_async.core import SignalR, init_devices
+from ophyd_async.core import init_devices
 
-from sxn_tools.devices.motors import ExitSlit, FivePointMirror, SineBarMirror
+from sxn_tools.devices.motors import Encoder, ExitSlit, FivePointMirror, SineBarMirror
 
 
 def _record(source: str) -> str:
@@ -31,12 +31,12 @@ async def test_motor_and_encoder_records(device_cls, prefix, motor_axes, encoder
     async with init_devices(mock=True):
         device = device_cls(prefix)
 
-    # Only motors are stage axes; encoders are read-only signals, never moved by set()
+    # Only motors are stage axes; encoders are read-only devices, never moved by set()
     motors = {_record(motor.user_readback.source) for motor in device.axes.values()}
     encoders = {
-        _record(child.source)
+        _record(child.user_readback.source)
         for _, child in device.children()
-        if isinstance(child, SignalR)
+        if isinstance(child, Encoder)
     }
     assert motors == {f"{prefix}-Ax:{axis}}}Mtr" for axis in motor_axes}
     assert encoders == {f"{prefix}-Ax:{axis}}}Mtr" for axis in encoder_axes}

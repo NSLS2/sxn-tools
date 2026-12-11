@@ -1,0 +1,558 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+	<Beams type="prop">
+		<None type="flat"></None>
+		<EPU_50_global type="flat"></EPU_50_global>
+		<Fixed_Mask_local type="flat"></Fixed_Mask_local>
+		<M1_global type="flat"></M1_global>
+		<M1_local type="flat"></M1_local>
+		<M2_global type="flat"></M2_global>
+		<M2_local type="flat"></M2_local>
+		<VLS_Grating_global type="flat"></VLS_Grating_global>
+		<VLS_Grating_local type="flat"></VLS_Grating_local>
+		<M3_global type="flat"></M3_global>
+		<M3_local type="flat"></M3_local>
+		<Exit_Slit_local type="flat"></Exit_Slit_local>
+		<Zone_Plate_Aperture_local type="flat"></Zone_Plate_Aperture_local>
+		<M1_Aperture_local type="flat"></M1_Aperture_local>
+	</Beams>
+	<Materials type="prop">
+		<Ideal_grating type="value">
+			<properties type="prop">
+				<elements type="param">[]</elements>
+				<quantities type="param">[]</quantities>
+				<kind type="param">grating</kind>
+				<rho type="param">0</rho>
+				<t type="param">None</t>
+				<table type="param">Chantler total</table>
+				<efficiency type="param">[(1, 1.0)]</efficiency>
+				<efficiencyFile type="param">None</efficiencyFile>
+				<name type="param">Ideal_grating</name>
+				<refractiveIndex type="param">None</refractiveIndex>
+			</properties>
+			<_object type="param">xrt.backends.raycing.materials.material.Material</_object>
+		</Ideal_grating>
+		<Ideal_zone_plate type="value">
+			<properties type="prop">
+				<elements type="param">[]</elements>
+				<quantities type="param">[]</quantities>
+				<kind type="param">FZP</kind>
+				<rho type="param">0</rho>
+				<t type="param">None</t>
+				<table type="param">Chantler total</table>
+				<efficiency type="param">[(1, 1.0)]</efficiency>
+				<efficiencyFile type="param">None</efficiencyFile>
+				<name type="param">Ideal_zone_plate</name>
+				<refractiveIndex type="param">None</refractiveIndex>
+			</properties>
+			<_object type="param">xrt.backends.raycing.materials.material.Material</_object>
+		</Ideal_zone_plate>
+	</Materials>
+	<SXN_FD_lowE type="value">
+		<properties type="prop">
+			<azimuth type="param">0.0</azimuth>
+			<height type="param">0.0</height>
+			<alignE type="param">249.98</alignE>
+			<name type="param">SXN_FD_lowE</name>
+			<description type="param">None</description>
+		</properties>
+		<_object type="param">xrt.backends.raycing.BeamLine</_object>
+		<EPU_50 type="value">
+			<properties type="prop">
+				<bl type="param">SXN_FD_lowE</bl>
+				<name type="param">EPU_50</name>
+				<center type="param">[0.0, -1123.7, 0.0]</center>
+				<pitch type="param">0</pitch>
+				<yaw type="param">0</yaw>
+				<nrays type="param">300000</nrays>
+				<eE type="param">3.0</eE>
+				<eI type="param">0.5</eI>
+				<eEspread type="param">0.00089</eEspread>
+				<eSigmaX type="param">37.395186856064775</eSigmaX>
+				<eSigmaZ type="param">3.059411708155671</eSigmaZ>
+				<eEpsilonX type="param">0.7599999999999998</eEpsilonX>
+				<eEpsilonZ type="param">0.008</eEpsilonZ>
+				<betaX type="param">1.8400000000000005</betaX>
+				<betaZ type="param">1.17</betaZ>
+				<xPrimeMax type="param">0.12</xPrimeMax>
+				<zPrimeMax type="param">0.12</zPrimeMax>
+				<xPrimeMaxAutoReduce type="param">True</xPrimeMaxAutoReduce>
+				<zPrimeMaxAutoReduce type="param">True</zPrimeMaxAutoReduce>
+				<distE type="param">eV</distE>
+				<targetE type="param">None</targetE>
+				<eMin type="param">210.0</eMin>
+				<eMax type="param">260.0</eMax>
+				<K type="param">3.4169295176099106</K>
+				<Kx type="param">0</Kx>
+				<Ky type="param">3.4169295176099106</Ky>
+				<B0x type="param">0</B0x>
+				<B0y type="param">0.7318889800000001</B0y>
+				<period type="param">50</period>
+				<n type="param">38</n>
+				<phaseDeg type="param">0</phaseDeg>
+				<taper type="param">None</taper>
+				<R0 type="param">None</R0>
+				<filamentBeam type="param">False</filamentBeam>
+				<uniformRayDensity type="param">False</uniformRayDensity>
+				<gp type="param">1e-6</gp>
+				<targetOpenCL type="param">None</targetOpenCL>
+				<precisionOpenCL type="param">auto</precisionOpenCL>
+			</properties>
+			<_object type="param">xrt.backends.raycing.sources.synchr.Undulator</_object>
+			<shine type="prop">
+				<parameters type="prop">
+					<withAmplitudes type="param">True</withAmplitudes>
+					<fixedEnergy type="param">None</fixedEnergy>
+					<wave type="param">None</wave>
+					<accuBeam type="param">None</accuBeam>
+				</parameters>
+				<_object type="param">xrt.backends.raycing.sources.synchr.Undulator.shine</_object>
+				<output type="prop">
+					<beamGlobal type="param">EPU_50_global</beamGlobal>
+				</output>
+			</shine>
+		</EPU_50>
+		<Fixed_Mask type="value">
+			<properties type="prop">
+				<bl type="param">SXN_FD_lowE</bl>
+				<name type="param">Fixed_Mask</name>
+				<center type="param">[0.0, 20000.0, 0.0]</center>
+				<blades type="param">{'left': -2.0, 'right': 2.0, 'bottom': -2.0, 'top': 2.0}</blades>
+				<outerLimits type="param">None</outerLimits>
+				<x type="param">[1.0, 0.0, 0.0]</x>
+				<z type="param">[0.0, 0.0, 1.0]</z>
+				<alarmLevel type="param">None</alarmLevel>
+				<renderStyle type="param">mask</renderStyle>
+				<renderSize type="param">{'slitThicknessFraction': None, 'apertureBladeWidth': None, 'apertureDefaultSpan': None, 'apertureThickness': None}</renderSize>
+				<renderColor type="param">auto</renderColor>
+				<renderOptions type="param">{}</renderOptions>
+				<mount type="param">None</mount>
+				<mountOffset type="param">None</mountOffset>
+			</properties>
+			<_object type="param">xrt.backends.raycing.apertures.RectangularAperture</_object>
+			<propagate type="prop">
+				<parameters type="prop">
+					<beam type="param">EPU_50_global</beam>
+					<needNewGlobal type="param">False</needNewGlobal>
+				</parameters>
+				<_object type="param">xrt.backends.raycing.apertures.RectangularAperture.propagate</_object>
+				<output type="prop">
+					<beamLocal type="param">Fixed_Mask_local</beamLocal>
+				</output>
+			</propagate>
+		</Fixed_Mask>
+		<M1_Aperture type="value">
+			<properties type="prop">
+				<bl type="param">SXN_FD_lowE</bl>
+				<name type="param">M1_Aperture</name>
+				<center type="param">[0.0, 27500.0, 0.0]</center>
+				<blades type="param">{'left': -2.945, 'right': 2.945, 'bottom': -2.945, 'top': 2.945}</blades>
+				<outerLimits type="param">None</outerLimits>
+				<x type="param">[1.0, 0.0, 0.0]</x>
+				<z type="param">[0.0, 0.0, 1.0]</z>
+				<alarmLevel type="param">None</alarmLevel>
+				<renderStyle type="param">mask</renderStyle>
+				<renderSize type="param">{'slitThicknessFraction': None, 'apertureBladeWidth': None, 'apertureDefaultSpan': None, 'apertureThickness': None}</renderSize>
+				<renderColor type="param">auto</renderColor>
+				<renderOptions type="param">{}</renderOptions>
+				<mount type="param">None</mount>
+				<mountOffset type="param">None</mountOffset>
+			</properties>
+			<_object type="param">xrt.backends.raycing.apertures.RectangularAperture</_object>
+			<propagate type="prop">
+				<parameters type="prop">
+					<beam type="param">EPU_50_global</beam>
+					<needNewGlobal type="param">False</needNewGlobal>
+				</parameters>
+				<_object type="param">xrt.backends.raycing.apertures.RectangularAperture.propagate</_object>
+				<output type="prop">
+					<beamLocal type="param">M1_Aperture_local</beamLocal>
+				</output>
+			</propagate>
+		</M1_Aperture>
+		<M1 type="value">
+			<properties type="prop">
+				<bl type="param">SXN_FD_lowE</bl>
+				<name type="param">M1</name>
+				<center type="param">[0.0, 27500.0, 0.0]</center>
+				<pitch type="param">0.019634953999999816</pitch>
+				<roll type="param">-1.5707963267948966</roll>
+				<yaw type="param">0</yaw>
+				<mount type="param">None</mount>
+				<mountOffset type="param">None</mountOffset>
+				<positionRoll type="param">0</positionRoll>
+				<extraPitch type="param">0</extraPitch>
+				<extraRoll type="param">0</extraRoll>
+				<extraYaw type="param">0</extraYaw>
+				<rotationSequence type="param">RyRzRx</rotationSequence>
+				<extraRotationSequence type="param">RzRyRx</extraRotationSequence>
+				<surface type="param">None</surface>
+				<material type="param">None</material>
+				<alpha type="param">None</alpha>
+				<limPhysX type="param">[-6.0, 6.0]</limPhysX>
+				<limOptX type="param">None</limOptX>
+				<limPhysY type="param">[-149.99725694203417, 149.99725694203417]</limPhysY>
+				<limOptY type="param">None</limOptY>
+				<isParametric type="param">False</isParametric>
+				<shape type="param">rect</shape>
+				<gratingDensity type="param">None</gratingDensity>
+				<order type="param">1</order>
+				<shouldCheckCenter type="param">False</shouldCheckCenter>
+				<alarmLevel type="param">None</alarmLevel>
+				<targetOpenCL type="param">None</targetOpenCL>
+				<precisionOpenCL type="param">float32</precisionOpenCL>
+				<figureError type="param">None</figureError>
+				<renderOptions type="param">{}</renderOptions>
+			</properties>
+			<_object type="param">xrt.backends.raycing.oes.base.OE</_object>
+			<reflect type="prop">
+				<parameters type="prop">
+					<beam type="param">EPU_50_global</beam>
+					<noIntersectionSearch type="param">False</noIntersectionSearch>
+				</parameters>
+				<_object type="param">xrt.backends.raycing.oes.base.OE.reflect</_object>
+				<output type="prop">
+					<beamGlobal type="param">M1_global</beamGlobal>
+					<beamLocal type="param">M1_local</beamLocal>
+				</output>
+			</reflect>
+		</M1>
+		<M2 type="value">
+			<properties type="prop">
+				<bl type="param">SXN_FD_lowE</bl>
+				<name type="param">M2</name>
+				<center type="param">[-247.3368382127611, 33795.14292835857, 0.0]</center>
+				<pitch type="param">0.04695326699999991</pitch>
+				<roll type="param">3.141592653589793</roll>
+				<yaw type="param">-0.039269908000000076</yaw>
+				<mount type="param">None</mount>
+				<mountOffset type="param">None</mountOffset>
+				<positionRoll type="param">0</positionRoll>
+				<extraPitch type="param">0</extraPitch>
+				<extraRoll type="param">0</extraRoll>
+				<extraYaw type="param">0</extraYaw>
+				<rotationSequence type="param">RyRzRx</rotationSequence>
+				<extraRotationSequence type="param">RzRyRx</extraRotationSequence>
+				<surface type="param">None</surface>
+				<material type="param">None</material>
+				<alpha type="param">None</alpha>
+				<limPhysX type="param">[-6.0, 6.0]</limPhysX>
+				<limOptX type="param">None</limOptX>
+				<limPhysY type="param">[-199.99566800228305, 199.99566800228305]</limPhysY>
+				<limOptY type="param">None</limOptY>
+				<isParametric type="param">False</isParametric>
+				<shape type="param">rect</shape>
+				<gratingDensity type="param">None</gratingDensity>
+				<order type="param">1</order>
+				<shouldCheckCenter type="param">False</shouldCheckCenter>
+				<alarmLevel type="param">None</alarmLevel>
+				<targetOpenCL type="param">None</targetOpenCL>
+				<precisionOpenCL type="param">float32</precisionOpenCL>
+				<figureError type="param">None</figureError>
+				<renderOptions type="param">{}</renderOptions>
+			</properties>
+			<_object type="param">xrt.backends.raycing.oes.base.OE</_object>
+			<reflect type="prop">
+				<parameters type="prop">
+					<beam type="param">M1_global</beam>
+					<noIntersectionSearch type="param">False</noIntersectionSearch>
+				</parameters>
+				<_object type="param">xrt.backends.raycing.oes.base.OE.reflect</_object>
+				<output type="prop">
+					<beamGlobal type="param">M2_global</beamGlobal>
+					<beamLocal type="param">M2_local</beamLocal>
+				</output>
+			</reflect>
+		</M2>
+		<VLS_Grating type="value">
+			<properties type="prop">
+				<bl type="param">SXN_FD_lowE</bl>
+				<name type="param">VLS_Grating</name>
+				<center type="param">[-255.1542057435482, 33994.10821911514, -18.75371533962222]</center>
+				<pitch type="param">-0.05487685403478024</pitch>
+				<roll type="param">0</roll>
+				<yaw type="param">0.039269908000000076</yaw>
+				<mount type="param">None</mount>
+				<mountOffset type="param">None</mountOffset>
+				<positionRoll type="param">0</positionRoll>
+				<extraPitch type="param">0</extraPitch>
+				<extraRoll type="param">0</extraRoll>
+				<extraYaw type="param">0</extraYaw>
+				<rotationSequence type="param">RyRzRx</rotationSequence>
+				<extraRotationSequence type="param">RzRyRx</extraRotationSequence>
+				<surface type="param">None</surface>
+				<material type="param">Ideal_grating</material>
+				<alpha type="param">None</alpha>
+				<limPhysX type="param">[-15.0, 15.0]</limPhysX>
+				<limOptX type="param">None</limOptX>
+				<limPhysY type="param">[-100.0, 100.0]</limPhysY>
+				<limOptY type="param">None</limOptY>
+				<isParametric type="param">False</isParametric>
+				<shape type="param">rect</shape>
+				<gratingDensity type="param">['y', -1.0, 150.0, 0.0217025, 8.653333333333333e-07, 6e-11, 0.0]</gratingDensity>
+				<order type="param">1</order>
+				<shouldCheckCenter type="param">False</shouldCheckCenter>
+				<alarmLevel type="param">None</alarmLevel>
+				<targetOpenCL type="param">None</targetOpenCL>
+				<precisionOpenCL type="param">float32</precisionOpenCL>
+				<figureError type="param">None</figureError>
+				<renderOptions type="param">{}</renderOptions>
+			</properties>
+			<_object type="param">xrt.backends.raycing.oes.base.OE</_object>
+			<reflect type="prop">
+				<parameters type="prop">
+					<beam type="param">M2_global</beam>
+					<noIntersectionSearch type="param">False</noIntersectionSearch>
+				</parameters>
+				<_object type="param">xrt.backends.raycing.oes.base.OE.reflect</_object>
+				<output type="prop">
+					<beamGlobal type="param">VLS_Grating_global</beamGlobal>
+					<beamLocal type="param">VLS_Grating_local</beamLocal>
+				</output>
+			</reflect>
+		</VLS_Grating>
+		<M3 type="value">
+			<properties type="prop">
+				<f1 type="param">None</f1>
+				<f2 type="param">None</f2>
+				<pAxis type="param">[-0.039259815589140296, 0.9992290362426361, 3.0853182411784837e-06]</pAxis>
+				<p type="param">37623.73</p>
+				<q type="param">15000.0</q>
+				<isCylindrical type="param">False</isCylindrical>
+				<isClosed type="param">False</isClosed>
+				<bl type="param">SXN_FD_lowE</bl>
+				<name type="param">M3</name>
+				<center type="param">[-353.3037447163989, 36492.180809721736, -18.746002044019274]</center>
+				<pitch type="param">-0.019634954000186666</pitch>
+				<roll type="param">1.5707964479239216</roll>
+				<yaw type="param">3.082939572518484e-06</yaw>
+				<positionRoll type="param">0</positionRoll>
+				<rotationSequence type="param">RyRzRx</rotationSequence>
+				<extraPitch type="param">0</extraPitch>
+				<extraRoll type="param">0</extraRoll>
+				<extraYaw type="param">0</extraYaw>
+				<extraRotationSequence type="param">RzRyRx</extraRotationSequence>
+				<alarmLevel type="param">None</alarmLevel>
+				<surface type="param">None</surface>
+				<material type="param">None</material>
+				<figureError type="param">None</figureError>
+				<alpha type="param">None</alpha>
+				<limPhysX type="param">[-7.5, 7.5]</limPhysX>
+				<limOptX type="param">None</limOptX>
+				<limPhysY type="param">[-200.0, 200.0]</limPhysY>
+				<limOptY type="param">None</limOptY>
+				<isParametric type="param">True</isParametric>
+				<shape type="param">rect</shape>
+				<gratingDensity type="param">None</gratingDensity>
+				<order type="param">1</order>
+				<shouldCheckCenter type="param">False</shouldCheckCenter>
+				<targetOpenCL type="param">None</targetOpenCL>
+				<precisionOpenCL type="param">float32</precisionOpenCL>
+				<mount type="param">None</mount>
+				<mountOffset type="param">None</mountOffset>
+				<renderColor type="param">auto</renderColor>
+				<renderOptions type="param">{}</renderOptions>
+			</properties>
+			<_object type="param">xrt.backends.raycing.oes.parametric.EllipticalMirrorParam</_object>
+			<reflect type="prop">
+				<parameters type="prop">
+					<beam type="param">VLS_Grating_global</beam>
+					<noIntersectionSearch type="param">False</noIntersectionSearch>
+				</parameters>
+				<_object type="param">xrt.backends.raycing.oes.parametric.EllipticalMirrorParam.reflect</_object>
+				<output type="prop">
+					<beamGlobal type="param">M3_global</beamGlobal>
+					<beamLocal type="param">M3_local</beamLocal>
+				</output>
+			</reflect>
+		</M3>
+		<Exit_Slit type="value">
+			<properties type="prop">
+				<bl type="param">SXN_FD_lowE</bl>
+				<name type="param">Exit_Slit</name>
+				<center type="param">[-353.30374471359806, 51492.180809650454, -18.699757950429536]</center>
+				<blades type="param">{'left': -0.0184, 'right': 0.0184, 'bottom': -0.00875, 'top': 0.00875}</blades>
+				<outerLimits type="param">None</outerLimits>
+				<x type="param">[0.9999999999999926, 1.867263625874468e-13, -1.2112902518209216e-07]</x>
+				<z type="param">[1.211290251824427e-07, -3.0829395726347277e-06, 0.9999999999952403]</z>
+				<alarmLevel type="param">None</alarmLevel>
+				<renderStyle type="param">mask</renderStyle>
+				<renderSize type="param">{'slitThicknessFraction': None, 'apertureBladeWidth': None, 'apertureDefaultSpan': None, 'apertureThickness': None}</renderSize>
+				<renderColor type="param">auto</renderColor>
+				<renderOptions type="param">{}</renderOptions>
+				<mount type="param">None</mount>
+				<mountOffset type="param">None</mountOffset>
+			</properties>
+			<_object type="param">xrt.backends.raycing.apertures.RectangularAperture</_object>
+			<propagate type="prop">
+				<parameters type="prop">
+					<beam type="param">M3_global</beam>
+					<needNewGlobal type="param">False</needNewGlobal>
+				</parameters>
+				<_object type="param">xrt.backends.raycing.apertures.RectangularAperture.propagate</_object>
+				<output type="prop">
+					<beamLocal type="param">Exit_Slit_local</beamLocal>
+				</output>
+			</propagate>
+		</Exit_Slit>
+		<Zone_Plate_Aperture type="value">
+			<properties type="prop">
+				<bl type="param">SXN_FD_lowE</bl>
+				<name type="param">Zone_Plate_Aperture</name>
+				<center type="param">[-353.30374471266447, 56492.18080962669, -18.68434325256629]</center>
+				<outerLimits type="param">None</outerLimits>
+				<x type="param">[0.9999999999999926, 1.867263625874468e-13, -1.2112902518209216e-07]</x>
+				<z type="param">[1.211290251824427e-07, -3.0829395726347277e-06, 0.9999999999952403]</z>
+				<alarmLevel type="param">None</alarmLevel>
+				<r type="param">0.16</r>
+				<renderSize type="param">{'slitThicknessFraction': None, 'apertureBladeWidth': None, 'apertureDefaultSpan': None, 'apertureThickness': None}</renderSize>
+				<renderColor type="param">auto</renderColor>
+				<renderOptions type="param">{}</renderOptions>
+				<mount type="param">None</mount>
+				<mountOffset type="param">None</mountOffset>
+			</properties>
+			<_object type="param">xrt.backends.raycing.apertures.RoundAperture</_object>
+			<propagate type="prop">
+				<parameters type="prop">
+					<beam type="param">M3_global</beam>
+					<needNewGlobal type="param">False</needNewGlobal>
+				</parameters>
+				<_object type="param">xrt.backends.raycing.apertures.RoundAperture.propagate</_object>
+				<output type="prop">
+					<beamLocal type="param">Zone_Plate_Aperture_local</beamLocal>
+				</output>
+			</propagate>
+		</Zone_Plate_Aperture>
+		<After_ZP_Watchpoint type="value">
+			<properties type="prop">
+				<bl type="param">SXN_FD_lowE</bl>
+				<name type="param">After_ZP_Watchpoint</name>
+				<center type="param">[-353.30374471266384, 56495.40779962668, -18.684333303951117]</center>
+				<x type="param">[0.9999999999999926, 1.867263625874468e-13, -1.2112902518209216e-07]</x>
+				<z type="param">[1.211290251824427e-07, -3.0829395726347277e-06, 0.9999999999952403]</z>
+				<compressX type="param">None</compressX>
+				<compressZ type="param">None</compressZ>
+				<limPhysX type="param">[0.0, 0.0]</limPhysX>
+				<limPhysY type="param">[0.0, 0.0]</limPhysY>
+				<mount type="param">None</mount>
+				<mountOffset type="param">None</mountOffset>
+				<renderOptions type="param">{}</renderOptions>
+			</properties>
+			<_object type="param">xrt.backends.raycing.screens.Screen</_object>
+		</After_ZP_Watchpoint>
+	</SXN_FD_lowE>
+	<FigureErrors type="prop">
+	</FigureErrors>
+	<Stages type="prop">
+	</Stages>
+	<plots type="value">
+		<zp_mask type="value">
+			<beam type="param">Zone_Plate_Aperture_local</beam>
+			<rayFlag type="param">[1]</rayFlag>
+			<xaxis type="prop">
+				<label type="param">x</label>
+				<unit type="param">mm</unit>
+				<factor type="param">None</factor>
+				<data type="param">auto</data>
+				<limits type="param">None</limits>
+				<offset type="param">0</offset>
+				<bins type="param">128</bins>
+				<ppb type="param">2</ppb>
+				<density type="param">histogram</density>
+				<invertAxis type="param">False</invertAxis>
+				<outline type="param">0.5</outline>
+				<fwhmFormatStr type="param">%.1f</fwhmFormatStr>
+				<grid type="param">False</grid>
+				<_object type="param">xrt.plotter.XYCAxis</_object>
+			</xaxis>
+			<yaxis type="prop">
+				<label type="param">z</label>
+				<unit type="param">mm</unit>
+				<factor type="param">None</factor>
+				<data type="param">auto</data>
+				<limits type="param">None</limits>
+				<offset type="param">0</offset>
+				<bins type="param">128</bins>
+				<ppb type="param">2</ppb>
+				<density type="param">histogram</density>
+				<invertAxis type="param">False</invertAxis>
+				<outline type="param">0.5</outline>
+				<fwhmFormatStr type="param">%.1f</fwhmFormatStr>
+				<grid type="param">False</grid>
+				<_object type="param">xrt.plotter.XYCAxis</_object>
+			</yaxis>
+			<caxis type="prop">
+				<label type="param">energy</label>
+				<unit type="param">eV</unit>
+				<factor type="param">None</factor>
+				<data type="param">auto</data>
+				<limits type="param">None</limits>
+				<offset type="param">0</offset>
+				<bins type="param">128</bins>
+				<ppb type="param">2</ppb>
+				<density type="param">histogram</density>
+				<invertAxis type="param">False</invertAxis>
+				<outline type="param">0.5</outline>
+				<fwhmFormatStr type="param">%.1f</fwhmFormatStr>
+				<grid type="param">False</grid>
+				<_object type="param">xrt.plotter.XYCAxis</_object>
+			</caxis>
+			<aspect type="param">equal</aspect>
+			<xPos type="param">1</xPos>
+			<yPos type="param">1</yPos>
+			<ePos type="param">1</ePos>
+			<title type="param">plot01</title>
+			<invertColorMap type="param">False</invertColorMap>
+			<negative type="param">False</negative>
+			<showCornerLabels type="param">True</showCornerLabels>
+			<fluxKind type="param">total</fluxKind>
+			<fluxUnit type="param">auto</fluxUnit>
+			<fluxFormatStr type="param">auto</fluxFormatStr>
+			<contourLevels type="param">None</contourLevels>
+			<contourColors type="param">None</contourColors>
+			<contourFmt type="param">%.1f</contourFmt>
+			<contourFactor type="param">1.0</contourFactor>
+			<saveName type="param">None</saveName>
+			<persistentName type="param">None</persistentName>
+			<raycingParam type="param">0</raycingParam>
+			<beamState type="param">None</beamState>
+			<beamC type="param">None</beamC>
+			<beamAbsorb type="param">None</beamAbsorb>
+			<showAbsorbed type="param">False</showAbsorbed>
+			<name type="param">zp_mask</name>
+			<drawOeArea type="param">False</drawOeArea>
+			<_object type="param">xrt.plotter.XYCPlot</_object>
+		</zp_mask>
+	</plots>
+	<run_ray_tracing type="prop">
+		<plots type="param">plots</plots>
+		<repeats type="param">1</repeats>
+		<updateEvery type="param">1</updateEvery>
+		<pickleEvery type="param">None</pickleEvery>
+		<energyRange type="param">None</energyRange>
+		<backend type="param">raycing</backend>
+		<beamLine type="param">SXN_FD_lowE</beamLine>
+		<threads type="param">1</threads>
+		<processes type="param">1</processes>
+		<generator type="param">None</generator>
+		<generatorArgs type="param">[]</generatorArgs>
+		<generatorKWargs type="param">auto</generatorKWargs>
+		<globalNorm type="param">0</globalNorm>
+		<afterScript type="param">None</afterScript>
+		<afterScriptArgs type="param">[]</afterScriptArgs>
+		<afterScriptKWargs type="param">{}</afterScriptKWargs>
+		<_object type="param">xrt.runner.run_ray_tracing</_object>
+	</run_ray_tracing>
+<description>SXN low-energy beamline at 249.98 eV (xrt ray tracing).
+
+Run ``python SXN_xrt.py`` in an xrt environment with Qt to open xrtQook.
+The original SRW 4.2.1 wavefront script is unchanged.
+
+The SRW M1/M2 height maps specify the deflection planes and grazing angles,
+but do not steer and give no signed normals. This physical reconstruction
+assumes M1 bends toward -horizontal and M2 toward -vertical in their incoming
+frames, opposite M3 and the grating, respectively. No coating, figure-error
+maps, or diffraction-efficiency losses are applied. The final optic is the
+same ideal thin-lens approximation as SRW, not a model of opaque zones.
+The plotted ray distributions do not reproduce SRW diffraction or coherence.</description>
+</Project>

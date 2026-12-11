@@ -35,7 +35,13 @@ from redis_json_dict.redis_json_dict import RedisJSONDict
 from tiled.client import from_uri, simple
 
 import sxn_tools
-from sxn_tools.devices.motors import DiagnosticScreen, M3Diagnostic
+from sxn_tools.devices.motors import (
+    DiagnosticScreen,
+    ExitSlit,
+    FivePointMirror,
+    M3Diagnostic,
+    SineBarMirror,
+)
 
 # Have ophyd-async keep detector state constant when not explicitly overridden
 os.environ["OPHYD_ASYNC_PRESERVE_DETECTOR_STATE"] = "YES"
@@ -216,6 +222,17 @@ with init_devices(mock=MOCK, timeout=2.0, on_connect_hook=print_connection_statu
         ADWriterFactory.hdf(path_provider),
         driver_cls=VimbaDriverIO,
     )
+
+    # Mirrors, grating and exit slits on the Power PMAC IOCs (rga1-ppmac2,
+    # rga3-ppmac4, rga3-ppmac5, rgb5-ppmac3). The piezo fine-pitch axes (Ryf, Rxf) are
+    # served by the a-nfak IOCs; branch 2 has only its M3 piezo so far.
+    m1 = FivePointMirror("XF:29ID1-OP:1{Mir:1")
+    m2 = SineBarMirror("XF:29ID1-OP:1{Mir:2")
+    grating = SineBarMirror("XF:29ID1-OP:1{Mir:Grt")
+    m3_1 = FivePointMirror("XF:29ID1-OP:1{Mir:3")
+    m3_2_ry_fine = Motor("XF:29ID1-OP:2{Mir:3-Ax:Ryf}Mtr")
+    exit_slit_1 = ExitSlit("XF:29ID1-OP:1{Slt:1")
+    exit_slit_2 = ExitSlit("XF:29ID1-OP:2{Slt:1")
 
 # Subscribe the best effort callback
 bec = BestEffortCallback()

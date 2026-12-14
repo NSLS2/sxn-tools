@@ -50,6 +50,13 @@ from sxn_tools.devices.motors import (
 from bluesky.plan_stubs import mv, mvr
 from bluesky.plans import count, grid_scan, list_scan, rel_scan, scan
 
+from sxn_tools.plans.commissioning import (
+    align,
+    knife_edge_scan,
+    mirror_pitch_scan,
+    snapshot,
+)
+
 # Have ophyd-async keep detector state constant when not explicitly overridden
 os.environ["OPHYD_ASYNC_PRESERVE_DETECTOR_STATE"] = "YES"
 

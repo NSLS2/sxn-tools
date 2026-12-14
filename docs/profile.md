@@ -68,7 +68,8 @@ section. Set `QSERVER_HTTP_SERVER_SINGLE_USER_API_KEY` to choose its API key; ot
 it generates one at startup.
 
 The queue offers the plans that the profile imports by name (`count`, `scan`,
-`rel_scan`, `grid_scan`, `list_scan`, `mv`, `mvr`) and the devices it creates.
+`rel_scan`, `grid_scan`, `list_scan`, `mv`, `mvr` and the [commissioning plans](plans.md)
+`align`, `knife_edge_scan`, `snapshot`, `mirror_pitch_scan`) and the devices it creates.
 `user_group_permissions.yaml` defines two groups: `root` filters plans and devices for
 every group and excludes the PPS shutters, which are never operated from the queue;
 `primary` (beamline staff) may use all remaining plans and devices but no function

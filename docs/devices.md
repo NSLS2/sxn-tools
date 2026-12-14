@@ -1,4 +1,4 @@
-# Motorized devices
+# Devices
 
 `sxn_tools.devices.motors` provides ophyd-async devices built on
 `nslsii.ophyd_async.devices.MotorizedStage`. Every axis is a motor record with PV
@@ -61,4 +61,31 @@ with init_devices():
     m1_diag = DiagnosticScreen("XF:29ID1-OP{Diag:M1")
 
 RE(bps.mv(m1_diag.yag, 10))
+```
+
+## Thermocouples
+
+`sxn_tools.devices.thermocouples.Thermocouples` reads the mirror and grating
+thermocouples on the Beckhoff EL3318 terminals of the GPIO IOCs: six terminals at
+positions 1 to 6 on `gpio-a-1` (`GPIO:1`) and one at position 1 on `gpio-b-1`
+(`GPIO:2`), 56 channels in all. Each channel is a read-only `ai` record in degrees C,
+`XF:29ID1-ES{<dev>_<pos>}T:Ch<chan>-I`, for example `XF:29ID1-ES{GPIO:1_3}T:Ch5-I`.
+The device has no writable signals and no hinted fields.
+
+Until the GPIO channel-to-sensor map is available, every channel is named after its
+position, `gpio<n>_pos<pos>_ch<chan>` (`gpio1_pos3_ch5` above), so its reading is
+`thermocouples-gpio1_pos3_ch5` in the collection profile. To name a wired channel after
+its sensor, add it to `SENSOR_NAMES` in `sxn_tools.devices.thermocouples`, for example
+`{"gpio1_pos3_ch5": "m2_upstream"}`; channels not listed keep their position name.
+`thermocouples.channels` maps the same names to the channel signals.
+
+```python
+from ophyd_async.core import init_devices
+
+from sxn_tools.devices.thermocouples import Thermocouples
+
+with init_devices():
+    thermocouples = Thermocouples()
+
+await thermocouples.gpio1_pos3_ch5.get_value()
 ```

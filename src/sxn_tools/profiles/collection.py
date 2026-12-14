@@ -42,6 +42,7 @@ from sxn_tools.devices.motors import (
     M3Diagnostic,
     SineBarMirror,
 )
+from sxn_tools.devices.thermocouples import Thermocouples
 
 # Have ophyd-async keep detector state constant when not explicitly overridden
 os.environ["OPHYD_ASYNC_PRESERVE_DETECTOR_STATE"] = "YES"
@@ -259,3 +260,24 @@ sd = bpp.SupplementalData(
     ],
 )
 RE.preprocessors.append(sd)
+
+# Mirror and grating thermocouples on the GPIO IOCs, read at the start and end of every
+# run. Every channel can also be recorded continuously during runs, each as its own
+# "<channel>_monitor" stream: call monitor_thermocouples() (off by default).
+with init_devices(mock=MOCK, timeout=2.0, on_connect_hook=print_connection_status):
+    thermocouples = Thermocouples()
+sd.baseline.append(thermocouples)
+
+
+def monitor_thermocouples(enable: bool = True) -> None:
+    """Record every thermocouple channel as a monitor stream of the following runs.
+
+    Parameters
+    ----------
+    enable : bool
+        Add the channels to ``sd.monitors`` if true, remove them if false.
+    """
+    channels = list(thermocouples.channels.values())
+    sd.monitors = [signal for signal in sd.monitors if signal not in channels]
+    if enable:
+        sd.monitors.extend(channels)

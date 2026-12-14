@@ -2,7 +2,7 @@
 
 `sxn_tools.profiles.collection` is the Bluesky profile that starts the RunEngine,
 connects the devices (storage ring, PPS shutters, slits, diagnostic screens, cameras,
-mirrors, grating and exit slits) and sets up callbacks.
+mirrors, grating, exit slits and thermocouples) and sets up callbacks.
 
 Start it with pixi:
 
@@ -28,3 +28,16 @@ that catalog and its writing API key. Runs that fail to write are backed up as J
 Lines under `/nsls2/data/<tla>/shared/config/bluesky/tiled_backup`. In interactive
 sessions `c` reads the same catalog. With `--mock`, runs go to a temporary local
 Tiled server instead, which `c` reads.
+
+## Baseline and monitors
+
+Every run records the storage ring and the thermocouples (see [Devices](devices.md)) in
+its `baseline` stream, read at the start and end of the run. If a GPIO IOC is
+disconnected, the thermocouple baseline read fails and so does every run; remove the
+device with `sd.baseline.remove(thermocouples)` until the IOC is back.
+
+To also record the thermocouples continuously during runs, call
+`monitor_thermocouples()`. Each of the 56 channels then becomes its own
+`<channel>_monitor` stream, for example `thermocouples-gpio1_pos3_ch5_monitor`, in every
+following run. `monitor_thermocouples(False)` turns this off again; it is off when the
+profile starts.

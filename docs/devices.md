@@ -41,6 +41,70 @@ with init_devices():
 RE(bps.mv(exit_slit_1.h_gap, 0.1))
 ```
 
+## PGM energy
+
+`sxn_tools.devices.pgm.PgmEnergy` is the photon energy axis, in eV. Setting it moves
+the grating and M2 `rx_sinebar` axes concurrently to the angles of that energy at fixed
+cff. Its reading is the energy from the `rx_enc` encoders, and `locate()` also returns
+the energy of the `rx_sinebar` setpoints. The grating line density, diffraction order
+and cff are configuration.
+
+The physics is in `PgmGeometry`, which needs no EPICS. All angles are grazing angles in
+radians: grating incidence `alpha`, diffraction `beta` and M2 `theta`, with
+`cos(alpha) - cos(beta) = order * line_density * wavelength`,
+`cff = sin(beta) / sin(alpha)` and `2 * theta = alpha + beta`. The energy read back
+from the two angles does not depend on cff. `SXN_PGM` is the SXN design: 150 lines/mm
+at the grating centre, first order, and cff 1.4057590097829877, which at 249.98 eV
+gives `alpha` = 0.0390297 rad and `theta` = 0.0469548 rad.
+
+The collection profile does not create a `PgmEnergy` yet, because the relation between
+the grazing angles and the axes is not known. Each optic needs a `SineBarCalibration`:
+
+| Field | Meaning |
+|---|---|
+| `motor` | `AngleMapping(scale, offset)` with `rx_sinebar = offset + scale * angle` |
+| `encoder` | `AngleMapping(scale, offset)` with `rx_enc = offset + scale * angle` |
+| `limits` | `(low, high)` range of `rx_sinebar`, in its units, that energy moves may command |
+
+`scale` is in axis units per radian and is negative if the axis decreases as the grazing
+angle grows; `offset` is the axis position at zero grazing angle. A move whose target is
+outside either optic's `limits` raises `ValueError` and moves neither axis.
+
+Before creating the device, confirm with the optics/controls engineer, for the grating
+and for M2:
+
+- the units of `rx_sinebar` (`XF:29ID1-OP:1{Mir:Grt-Ax:Rxsb}Mtr`,
+  `XF:29ID1-OP:1{Mir:2-Ax:Rxsb}Mtr`) and of `rx_enc` (`...-Ax:Rxe}Mtr`), and that both
+  are linear in the grazing angle; a sine-bar axis in actuator travel (proportional to
+  the sine of the angle) needs a different mapping;
+- the sign: whether each axis increases or decreases with the grazing angle;
+- the offset: each axis's position at zero grazing angle, first from the alignment, then
+  calibrated on known absorption edges with beam;
+- the soft limits of `rx_sinebar` for energy moves.
+
+Then add, in the profile's `init_devices` block after `m2` and `grating`, with the
+confirmed numbers:
+
+```python
+from sxn_tools.devices.pgm import AngleMapping, PgmEnergy, SineBarCalibration
+
+grating_calibration = SineBarCalibration(
+    motor=AngleMapping(scale=GRATING_MOTOR_SCALE, offset=GRATING_MOTOR_OFFSET),
+    encoder=AngleMapping(scale=GRATING_ENCODER_SCALE, offset=GRATING_ENCODER_OFFSET),
+    limits=(GRATING_MOTOR_LOW, GRATING_MOTOR_HIGH),
+)
+m2_calibration = SineBarCalibration(
+    motor=AngleMapping(scale=M2_MOTOR_SCALE, offset=M2_MOTOR_OFFSET),
+    encoder=AngleMapping(scale=M2_ENCODER_SCALE, offset=M2_ENCODER_OFFSET),
+    limits=(M2_MOTOR_LOW, M2_MOTOR_HIGH),
+)
+pgm_energy = PgmEnergy(grating, m2, grating_calibration, m2_calibration)
+```
+
+`PgmEnergy` reads and moves the existing `grating` and `m2` devices without renaming
+them, so create it in the same `init_devices` block. Then `RE(bps.mv(pgm_energy, 500))`
+selects 500 eV.
+
 ## Diagnostic screens
 
 `DiagnosticScreen` is for screens with a YAG (`yag`, `YaG`) and a multilayer (`ml`,

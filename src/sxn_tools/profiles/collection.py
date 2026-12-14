@@ -47,6 +47,7 @@ from sxn_tools.devices.motors import (
     M3Diagnostic,
     SineBarMirror,
 )
+from sxn_tools.devices.thermocouples import Thermocouples
 from sxn_tools.utils import ConnectionRecorder
 
 # Have ophyd-async keep detector state constant when not explicitly overridden
@@ -270,6 +271,11 @@ with init_devices(mock=MOCK, timeout=10.0, on_connect_hook=connections):
     exit_slit_1 = ExitSlit("XF:29ID1-OP:1{Slt:1")
     exit_slit_2 = ExitSlit("XF:29ID1-OP:2{Slt:1")
 
+    # Mirror and grating thermocouples on the GPIO IOCs. Every channel can also be
+    # recorded continuously during runs, each as its own "<channel>_monitor" stream:
+    # call monitor_thermocouples() (off by default).
+    thermocouples = Thermocouples()
+
 # Subscribe the best effort callback
 bec = BestEffortCallback()
 RE.subscribe(bec)
@@ -320,6 +326,7 @@ baseline_devices = {
     "m3_2_ry_fine": m3_2_ry_fine,
     "exit_slit_1": exit_slit_1,
     "exit_slit_2": exit_slit_2,
+    "thermocouples": thermocouples,
 }
 left_out = [name for name in baseline_devices if name not in connections.connected]
 if left_out:
@@ -332,3 +339,17 @@ sd = bpp.SupplementalData(
     ]
 )
 RE.preprocessors.append(sd)
+
+
+def monitor_thermocouples(enable: bool = True) -> None:
+    """Record every thermocouple channel as a monitor stream of the following runs.
+
+    Parameters
+    ----------
+    enable : bool
+        Add the channels to ``sd.monitors`` if true, remove them if false.
+    """
+    channels = list(thermocouples.channels.values())
+    sd.monitors = [signal for signal in sd.monitors if signal not in channels]
+    if enable:
+        sd.monitors.extend(channels)

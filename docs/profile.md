@@ -2,7 +2,7 @@
 
 `sxn_tools.profiles.collection` is the Bluesky profile that starts the RunEngine,
 connects the devices (storage ring, PPS shutters, slits, diagnostic screens, cameras,
-mirrors, grating and exit slits) and sets up callbacks.
+electrometers, mirrors, grating and exit slits) and sets up callbacks.
 
 Start it with pixi:
 
@@ -28,3 +28,29 @@ that catalog and its writing API key. Runs that fail to write are backed up as J
 Lines under `/nsls2/data/<tla>/shared/config/bluesky/tiled_backup`. In interactive
 sessions `c` reads the same catalog. With `--mock`, runs go to a temporary local
 Tiled server instead, which `c` reads.
+
+## Electrometers
+
+The NSLS-II electrometers (`nsls2em-*` IOCs on `xf29id1-inst-ioc1`) are
+`nslsii.ophyd_async.devices.ContAcqQuadEM` step-scan detectors with prefix
+`XF:29ID1-BI{RG:<rack>-NSLS2EM:<n>}`: `em_a_1` to `em_a_3`, `em_b_1` to `em_b_4` and
+`em_c_1`.
+
+Acquisition keeps running between and during scans. Each trigger passes the next
+complete block through the IOC's `CB1:` circular buffer and reads the mean of each
+channel of that block from `CB1:Stats1:`. Events contain `<name>-current_1` to
+`<name>-current_4` (hinted), `-sum_x`, `-sum_y`, `-sum_all`, `-diff_x`, `-diff_y`,
+`-pos_x` and `-pos_y`.
+
+The device never starts acquisition or changes the averaging time, so before a scan:
+
+- the IOC must acquire with `AcquireMode` `Continuous`, otherwise `prepare` raises;
+- a requested exposure time must equal `AveragingTime`, which sets the block length;
+- the IOC must load `CB1:` and `CB1:Stats1:`. The `nsls2em` role of
+  `nsls2.ioc_deploy` adds them since December 2026, so IOCs deployed earlier need a
+  redeploy. Staging raises if `CB1:` does not read the all-channels block (NDArray
+  address 14).
+
+```python
+RE(bp.count([em_a_1], num=5))
+```

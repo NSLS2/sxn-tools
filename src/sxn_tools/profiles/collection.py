@@ -42,6 +42,7 @@ from sxn_tools.devices.motors import (
     M3Diagnostic,
     SineBarMirror,
 )
+from sxn_tools.devices.vacuum import GateValveStatus
 
 # Have ophyd-async keep detector state constant when not explicitly overridden
 os.environ["OPHYD_ASYNC_PRESERVE_DETECTOR_STATE"] = "YES"
@@ -233,6 +234,27 @@ with init_devices(mock=MOCK, timeout=2.0, on_connect_hook=print_connection_statu
     m3_2_ry_fine = Motor("XF:29ID1-OP:2{Mir:3-Ax:Ryf}Mtr")
     exit_slit_1 = ExitSlit("XF:29ID1-OP:1{Slt:1")
     exit_slit_2 = ExitSlit("XF:29ID1-OP:2{Slt:1")
+
+    # Fast shutters and filter wheels (degrees) on MDrive steppers, per branch
+    fast_shutter_1 = Motor("XF:29ID1-OP:1{Sh:Fast-Ax:E}Mtr")
+    fast_shutter_2 = Motor("XF:29ID1-OP:2{Sh:Fast-Ax:E}Mtr")
+    filter_wheel_1 = Motor("XF:29ID1-OP:1{Fltr:1-Ax:Rz}Mtr")
+    filter_wheel_2 = Motor("XF:29ID1-OP:2{Fltr:1-Ax:Rz}Mtr")
+
+    # Gate valves (status only), served by the shared 29-ID EPS IOC, in beam order
+    gv_a_diag_1 = GateValveStatus("XF:29IDA-VA{Diag:1-GV:1}")
+    gv_a_mir_1 = GateValveStatus("XF:29IDA-VA{Mir:1-GV:1}")
+    gv_diag_m1 = GateValveStatus("XF:29ID1-VA{Diag:M1-GV:1}")
+    gv_mir_2 = GateValveStatus("XF:29ID1-VA{Mir:2-GV:1}")
+    gv_diag_m2 = GateValveStatus("XF:29ID1-VA{Diag:M2-GV:1}")
+    gv_mir_3_1 = GateValveStatus("XF:29ID1-VA:1{Mir:3-GV:1}")
+    gv_ps_1_1 = GateValveStatus("XF:29ID1-VA:1{PS:1-GV:1}")
+    gv_slt_1_1 = GateValveStatus("XF:29ID1-VA:1{Slt:1-GV:1}")
+    gv_gc_1_1 = GateValveStatus("XF:29ID1-VA:1{GC:1-GV:1}")
+    gv_ps_2_1 = GateValveStatus("XF:29ID1-VA:1{PS:2-GV:1}")
+    gv_mir_3_2 = GateValveStatus("XF:29ID1-VA:2{Mir:3-GV:1}")
+    gv_ps_1_2 = GateValveStatus("XF:29ID1-VA:2{PS:1-GV:1}")
+    gv_ps_2_2 = GateValveStatus("XF:29ID1-VA:2{PS:2-GV:1}")
 
 # Subscribe the best effort callback
 bec = BestEffortCallback()

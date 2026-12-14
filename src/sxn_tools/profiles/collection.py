@@ -50,6 +50,13 @@ from sxn_tools.devices.motors import (
 )
 from sxn_tools.utils import ConnectionRecorder
 
+# isort: split
+# Plans offered by the queue server, which discovers plans only among objects bound
+# by name in this namespace (the `bp`/`bps` modules are not searched). Add the plans
+# the queue should offer to this block.
+from bluesky.plan_stubs import mv, mvr
+from bluesky.plans import count, grid_scan, list_scan, rel_scan, scan
+
 # Have ophyd-async keep detector state constant when not explicitly overridden
 os.environ["OPHYD_ASYNC_PRESERVE_DETECTOR_STATE"] = "YES"
 
@@ -77,7 +84,10 @@ _parser.add_argument(
 )
 
 _args, _ = _parser.parse_known_args()
-MOCK = _args.mock
+_bs_mock = os.environ.get("BS_MOCK", "0")
+if _bs_mock not in ("0", "1"):
+    raise RuntimeError(f"BS_MOCK must be 0 or 1, not {_bs_mock!r}.")
+MOCK = _args.mock or _bs_mock == "1"
 LOCAL_TILED = MOCK or _args.local_tiled
 
 # Where TiledWriter backs up documents it could not write to Tiled.

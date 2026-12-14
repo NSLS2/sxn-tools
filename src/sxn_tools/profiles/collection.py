@@ -27,7 +27,7 @@ from nslsii.utils import (
     print_proposal_info,
     print_version_info,
 )
-from ophyd_async.core import init_devices, print_connection_status
+from ophyd_async.core import Device, init_devices, print_connection_status
 from ophyd_async.epics.adcore import ADWriterFactory, ContAcqDetector
 from ophyd_async.epics.advimba import VimbaDriverIO
 from ophyd_async.epics.motor import Motor
@@ -42,6 +42,7 @@ from sxn_tools.devices.motors import (
     M3Diagnostic,
     SineBarMirror,
 )
+from sxn_tools.preflight import PreflightReport, run_preflight
 
 # Have ophyd-async keep detector state constant when not explicitly overridden
 os.environ["OPHYD_ASYNC_PRESERVE_DETECTOR_STATE"] = "YES"
@@ -259,3 +260,19 @@ sd = bpp.SupplementalData(
     ],
 )
 RE.preprocessors.append(sd)
+
+
+def preflight() -> PreflightReport:
+    """Check this session's devices, IOCs, metadata and Tiled without changing them.
+
+    Prints the report and returns it; see the profile docs for what it checks.
+    """
+    report = run_preflight(
+        {name: obj for name, obj in globals().items() if isinstance(obj, Device)},
+        RE.md,
+        tiled_writing_client,
+        TILED_BACKUP_ROOT,
+        mock=MOCK,
+    )
+    print(report)
+    return report

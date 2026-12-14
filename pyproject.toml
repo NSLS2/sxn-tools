@@ -193,13 +193,14 @@ extend-ignore-names = ["RE"]
 root_package = "sxn_tools"
 
 [[tool.importlinter.contracts]]
-name = "Layered architecture: utils -> devices -> plans -> profiles"
+name = "Layered architecture: utils -> devices -> plans | preflight -> profiles"
 type = "layers"
 # Higher layers may import from lower layers, but not vice versa.
 # profiles is optional since it is not an importable package (no __init__.py).
+# plans and preflight are independent: neither may import the other.
 layers = [
   "(profiles)",
-  "plans",
+  "plans | preflight",
   "devices",
   "utils",
 ]

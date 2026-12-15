@@ -10,14 +10,6 @@ requires-pixi = ">=0.86.0"
 [workspace.exclude-newer]
 cutoff = "7days"
 
-# Reviewed releases let through before they are 7 days old; `pixi workspace exclude-newer prune` removes them once stale
-[workspace.exclude-newer.exemptions]
-tiled = { version = "==0.2.24", cutoff = "2026-12-15T18:59:00Z" }
-tiled-base = { version = "==0.2.24", cutoff = "2026-12-15T18:59:00Z" }
-tiled-client = { version = "==0.2.24", cutoff = "2026-12-15T18:59:00Z" }
-tiled-formats = { version = "==0.2.24", cutoff = "2026-12-15T18:59:00Z" }
-tiled-server = { version = "==0.2.24", cutoff = "2026-12-15T18:59:00Z" }
-
 [dependencies]
 bluesky = ">=1.16.0,<2"
 bluesky-tiled-plugins = ">=2.0.16,<3"
@@ -29,7 +21,8 @@ ophyd-async = ">=0.22.0,<0.23"
 pip = ">=26.3,<27"
 python = ">=3.11,<3.14"
 redis-json-dict = ">=0.2.2,<0.3"
-tiled-client = ">=0.2.24,<0.3"
+# tiled 0.2.24 is missing dependencies
+tiled-client = ">=0.2.23,<0.3,!=0.2.24"
 
 [pypi-dependencies]
 sxn-tools = { path = ".", editable = true }
@@ -116,7 +109,8 @@ pytest-mock = ">=3.17.0,<4"
 pytest-timeout = ">=2.4.0,<3"
 python-ruff = ">=0.17.6,<0.18"
 ruff = ">=0.17.6,<0.18"
-tiled-server = ">=0.2.24,<0.3"
+# tiled 0.2.24 is missing dependencies
+tiled-server = ">=0.2.23,<0.3,!=0.2.24"
 
 [feature.dev.tasks]
 tests = { cmd = "pytest --cov=src/sxn_tools --cov-report=term", default-environment = "dev", description = "Run the unit tests with coverage" }

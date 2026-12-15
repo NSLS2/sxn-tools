@@ -4,6 +4,7 @@
 		<None type="flat"></None>
 		<EPU_50_global type="flat"></EPU_50_global>
 		<Fixed_Mask_local type="flat"></Fixed_Mask_local>
+		<M1_Aperture_local type="flat"></M1_Aperture_local>
 		<M1_global type="flat"></M1_global>
 		<M1_local type="flat"></M1_local>
 		<M2_global type="flat"></M2_global>
@@ -14,7 +15,7 @@
 		<M3_local type="flat"></M3_local>
 		<Exit_Slit_local type="flat"></Exit_Slit_local>
 		<Zone_Plate_Aperture_local type="flat"></Zone_Plate_Aperture_local>
-		<M1_Aperture_local type="flat"></M1_Aperture_local>
+		<screen01_local type="flat"></screen01_local>
 	</Beams>
 	<Materials type="prop">
 		<Ideal_grating type="value">
@@ -70,9 +71,9 @@
 				<eEspread type="param">0.00089</eEspread>
 				<eSigmaX type="param">37.395186856064775</eSigmaX>
 				<eSigmaZ type="param">3.059411708155671</eSigmaZ>
-				<eEpsilonX type="param">0.7599999999999998</eEpsilonX>
+				<eEpsilonX type="param">0.7599999999999997</eEpsilonX>
 				<eEpsilonZ type="param">0.008</eEpsilonZ>
-				<betaX type="param">1.8400000000000005</betaX>
+				<betaX type="param">1.8400000000000007</betaX>
 				<betaZ type="param">1.17</betaZ>
 				<xPrimeMax type="param">0.12</xPrimeMax>
 				<zPrimeMax type="param">0.12</zPrimeMax>
@@ -133,7 +134,6 @@
 			<propagate type="prop">
 				<parameters type="prop">
 					<beam type="param">EPU_50_global</beam>
-					<needNewGlobal type="param">False</needNewGlobal>
 				</parameters>
 				<_object type="param">xrt.backends.raycing.apertures.RectangularAperture.propagate</_object>
 				<output type="prop">
@@ -141,35 +141,6 @@
 				</output>
 			</propagate>
 		</Fixed_Mask>
-		<M1_Aperture type="value">
-			<properties type="prop">
-				<bl type="param">SXN_FD_lowE</bl>
-				<name type="param">M1_Aperture</name>
-				<center type="param">[0.0, 27500.0, 0.0]</center>
-				<blades type="param">{'left': -2.945, 'right': 2.945, 'bottom': -2.945, 'top': 2.945}</blades>
-				<outerLimits type="param">None</outerLimits>
-				<x type="param">[1.0, 0.0, 0.0]</x>
-				<z type="param">[0.0, 0.0, 1.0]</z>
-				<alarmLevel type="param">None</alarmLevel>
-				<renderStyle type="param">mask</renderStyle>
-				<renderSize type="param">{'slitThicknessFraction': None, 'apertureBladeWidth': None, 'apertureDefaultSpan': None, 'apertureThickness': None}</renderSize>
-				<renderColor type="param">auto</renderColor>
-				<renderOptions type="param">{}</renderOptions>
-				<mount type="param">None</mount>
-				<mountOffset type="param">None</mountOffset>
-			</properties>
-			<_object type="param">xrt.backends.raycing.apertures.RectangularAperture</_object>
-			<propagate type="prop">
-				<parameters type="prop">
-					<beam type="param">EPU_50_global</beam>
-					<needNewGlobal type="param">False</needNewGlobal>
-				</parameters>
-				<_object type="param">xrt.backends.raycing.apertures.RectangularAperture.propagate</_object>
-				<output type="prop">
-					<beamLocal type="param">M1_Aperture_local</beamLocal>
-				</output>
-			</propagate>
-		</M1_Aperture>
 		<M1 type="value">
 			<properties type="prop">
 				<bl type="param">SXN_FD_lowE</bl>
@@ -376,7 +347,7 @@
 				<x type="param">[0.9999999999999926, 1.867263625874468e-13, -1.2112902518209216e-07]</x>
 				<z type="param">[1.211290251824427e-07, -3.0829395726347277e-06, 0.9999999999952403]</z>
 				<alarmLevel type="param">None</alarmLevel>
-				<renderStyle type="param">mask</renderStyle>
+				<renderStyle type="param">blades</renderStyle>
 				<renderSize type="param">{'slitThicknessFraction': None, 'apertureBladeWidth': None, 'apertureDefaultSpan': None, 'apertureThickness': None}</renderSize>
 				<renderColor type="param">auto</renderColor>
 				<renderOptions type="param">{}</renderOptions>
@@ -387,7 +358,6 @@
 			<propagate type="prop">
 				<parameters type="prop">
 					<beam type="param">M3_global</beam>
-					<needNewGlobal type="param">False</needNewGlobal>
 				</parameters>
 				<_object type="param">xrt.backends.raycing.apertures.RectangularAperture.propagate</_object>
 				<output type="prop">
@@ -404,7 +374,7 @@
 				<x type="param">[0.9999999999999926, 1.867263625874468e-13, -1.2112902518209216e-07]</x>
 				<z type="param">[1.211290251824427e-07, -3.0829395726347277e-06, 0.9999999999952403]</z>
 				<alarmLevel type="param">None</alarmLevel>
-				<r type="param">0.16</r>
+				<r type="param">3</r>
 				<renderSize type="param">{'slitThicknessFraction': None, 'apertureBladeWidth': None, 'apertureDefaultSpan': None, 'apertureThickness': None}</renderSize>
 				<renderColor type="param">auto</renderColor>
 				<renderOptions type="param">{}</renderOptions>
@@ -415,7 +385,6 @@
 			<propagate type="prop">
 				<parameters type="prop">
 					<beam type="param">M3_global</beam>
-					<needNewGlobal type="param">False</needNewGlobal>
 				</parameters>
 				<_object type="param">xrt.backends.raycing.apertures.RoundAperture.propagate</_object>
 				<output type="prop">
@@ -423,23 +392,61 @@
 				</output>
 			</propagate>
 		</Zone_Plate_Aperture>
-		<After_ZP_Watchpoint type="value">
+		<screen01 type="value">
 			<properties type="prop">
 				<bl type="param">SXN_FD_lowE</bl>
-				<name type="param">After_ZP_Watchpoint</name>
-				<center type="param">[-353.30374471266384, 56495.40779962668, -18.684333303951117]</center>
+				<name type="param">screen01</name>
+				<center type="param">[-353.30374, 56495.408, -18.684333]</center>
 				<x type="param">[0.9999999999999926, 1.867263625874468e-13, -1.2112902518209216e-07]</x>
 				<z type="param">[1.211290251824427e-07, -3.0829395726347277e-06, 0.9999999999952403]</z>
 				<compressX type="param">None</compressX>
 				<compressZ type="param">None</compressZ>
-				<limPhysX type="param">[0.0, 0.0]</limPhysX>
-				<limPhysY type="param">[0.0, 0.0]</limPhysY>
+				<limPhysX type="param">[0, 0]</limPhysX>
+				<limPhysY type="param">[0, 0]</limPhysY>
 				<mount type="param">None</mount>
 				<mountOffset type="param">None</mountOffset>
 				<renderOptions type="param">{}</renderOptions>
 			</properties>
 			<_object type="param">xrt.backends.raycing.screens.Screen</_object>
-		</After_ZP_Watchpoint>
+			<expose type="prop">
+				<parameters type="prop">
+					<beam type="param">M3_global</beam>
+					<onlyPositivePath type="param">False</onlyPositivePath>
+				</parameters>
+				<_object type="param">xrt.backends.raycing.screens.Screen.expose</_object>
+				<output type="prop">
+					<beamLocal type="param">screen01_local</beamLocal>
+				</output>
+			</expose>
+		</screen01>
+		<M1_Aperture type="value">
+			<properties type="prop">
+				<bl type="param">SXN_FD_lowE</bl>
+				<name type="param">M1_Aperture</name>
+				<center type="param">[0.0, 27500.0, 0.0]</center>
+				<blades type="param">{'left': -2.945, 'right': 2.945, 'bottom': -2.945, 'top': 2.945}</blades>
+				<outerLimits type="param">None</outerLimits>
+				<x type="param">[1.0, 0.0, 0.0]</x>
+				<z type="param">[0.0, 0.0, 1.0]</z>
+				<alarmLevel type="param">None</alarmLevel>
+				<renderStyle type="param">mask</renderStyle>
+				<renderSize type="param">{'slitThicknessFraction': None, 'apertureBladeWidth': None, 'apertureDefaultSpan': None, 'apertureThickness': None}</renderSize>
+				<renderColor type="param">auto</renderColor>
+				<renderOptions type="param">{}</renderOptions>
+				<mount type="param">None</mount>
+				<mountOffset type="param">None</mountOffset>
+			</properties>
+			<_object type="param">xrt.backends.raycing.apertures.RectangularAperture</_object>
+			<propagate type="prop">
+				<parameters type="prop">
+					<beam type="param">EPU_50_global</beam>
+				</parameters>
+				<_object type="param">xrt.backends.raycing.apertures.RectangularAperture.propagate</_object>
+				<output type="prop">
+					<beamLocal type="param">M1_Aperture_local</beamLocal>
+				</output>
+			</propagate>
+		</M1_Aperture>
 	</SXN_FD_lowE>
 	<FigureErrors type="prop">
 	</FigureErrors>

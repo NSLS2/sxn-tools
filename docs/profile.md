@@ -97,3 +97,11 @@ Use the Python names directly at the collection prompt.
 | Default | Live | Facility `sxn/raw`; needs `TILED_BLUESKY_WRITING_API_KEY_SXN` |
 | `--local-tiled` | **Live** | Temporary; not uploaded |
 | `--mock` or `BS_MOCK=1` | Simulated | Temporary; not uploaded |
+
+## Acceptance tests
+
+[`acceptance_tests/`](https://github.com/NSLS2/sxn-tools/tree/main/acceptance_tests)
+holds workflows to run by hand in the profile at the beamline. They check what the unit
+tests and mock mode can not: device connections and motor record configuration, the
+Redis and Tiled services, camera acquisition to Tiled, and motion with the controls
+engineer present. Its README describes each workflow and how to run it safely.

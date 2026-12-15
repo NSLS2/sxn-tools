@@ -1,6 +1,6 @@
 """Utility functions for the sxn_tools package."""
 
-from collections.abc import Awaitable, Iterable
+from collections.abc import Awaitable, Mapping
 
 from ophyd_async.core import Device, print_connection_status
 
@@ -21,7 +21,7 @@ class ConnectionRecorder:
         self.connected: set[str] = set()
 
     async def __call__(self, name: str, coro: Awaitable[None]) -> None:
-        """Connect the device named ``name`` and record it if it connected."""
+        """Connect the device created as variable ``name``; record it if it connects."""
 
         async def connect() -> None:
             await coro
@@ -29,24 +29,22 @@ class ConnectionRecorder:
 
         await print_connection_status(name, connect())
 
-    def baseline(self, candidates: Iterable[Device]) -> list[Device]:
+    def baseline(self, candidates: Mapping[str, Device]) -> list[Device]:
         """Return the candidates that connected and print the ones left out.
-
-        Devices are matched by name, which `init_devices` sets to the variable name
-        of a device created without one.
 
         Parameters
         ----------
-        candidates : Iterable[Device]
-            Devices to record in the baseline stream if they connected.
+        candidates : Mapping[str, Device]
+            Devices to record in the baseline stream if they connected, keyed by the
+            variable name each was created under in `init_devices`. The hook records
+            connections by that name, not by ``Device.name``.
 
         Returns
         -------
         list[Device]
             The connected candidates, in their given order.
         """
-        candidates = list(candidates)
-        left_out = [d.name for d in candidates if d.name not in self.connected]
+        left_out = [name for name in candidates if name not in self.connected]
         if left_out:
             print(f"Left out of the baseline (not connected): {', '.join(left_out)}")
-        return [d for d in candidates if d.name in self.connected]
+        return [d for name, d in candidates.items() if name in self.connected]

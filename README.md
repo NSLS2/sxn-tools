@@ -76,7 +76,7 @@ which needs a running Docker engine. It is not provided by pixi; install one of:
 ```bash
 brew install act                                       # macOS (Homebrew)
 gh extension install https://github.com/nektos/gh-act  # macOS/Linux, runs as `gh act`
-curl https://raw.githubusercontent.com/nektos/act/master/install.sh | sudo bash  # Linux
+curl https://raw.githubusercontent.com/nektos/act/master/install.sh | sudo bash -s -- -b /usr/local/bin  # Linux
 ```
 
 The tasks below use `act` if it is on `PATH` and fall back to `gh act`

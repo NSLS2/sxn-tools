@@ -63,12 +63,18 @@ _parser.add_argument(
     action="store_true",
     help="Run the profile in mock mode with simulated devices and metadata.",
 )
+_parser.add_argument(
+    "--mock-tiled",
+    action="store_true",
+    help="Use a temporary local Tiled catalog while keeping devices and metadata live.",
+)
 
-# Determine if we are running in CI/mock mode
-MOCK = _parser.parse_known_args()[0].mock
+_args, _ = _parser.parse_known_args()
+MOCK = _args.mock
+MOCK_TILED = MOCK or _args.mock_tiled
 
 # Where TiledWriter backs up documents it could not write to Tiled.
-if MOCK:
+if MOCK_TILED:
     TILED_BACKUP_ROOT = "/tmp/bluesky-docs"
 else:
     TILED_BACKUP_ROOT = f"/nsls2/data/{TLA.lower()}/shared/config/bluesky/tiled_backup"
@@ -140,7 +146,7 @@ configure_bluesky_json_logging(
 )
 
 # Set up the Tiled clients for data acquisition and reading based on the environment.
-if not MOCK:
+if not MOCK_TILED:
     # Typically $TLA/raw. Replace with beamline-specific catalog.
     daq_tiled_catalog = f"{TLA.lower()}/raw"
 

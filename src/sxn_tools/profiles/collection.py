@@ -17,7 +17,7 @@ from bluesky.utils import ProgressBarManager, ts_msg_hook
 from bluesky_tiled_plugins import TiledWriter
 from IPython.core.getipython import get_ipython
 from IPython.terminal.interactiveshell import TerminalInteractiveShell
-from nslsii import configure_bluesky_json_logging
+from nslsii import configure_bluesky_json_logging, configure_bluesky_tracing
 from nslsii.ophyd_async.devices import NSLS2StorageRing, PPSShutter, Slits
 from nslsii.ophyd_async.providers import NSLS2PathProvider
 from nslsii.suspenders import BeamCurrentSuspender
@@ -144,6 +144,14 @@ configure_bluesky_json_logging(
     RE=RE,
     extra_loggers=["sxn_tools"],
 )
+
+# Export OpenTelemetry spans of RunEngine runs, messages and ophyd Status objects.
+# Configured by the standard OTEL_* environment variables, e.g.
+# OTEL_EXPORTER_OTLP_ENDPOINT. In mock mode there is usually no collector, so
+# tracing is off unless OTEL_SDK_DISABLED is set.
+if MOCK:
+    os.environ.setdefault("OTEL_SDK_DISABLED", "true")
+configure_bluesky_tracing()
 
 # Set up the Tiled clients for data acquisition and reading based on the environment.
 if not MOCK_TILED:

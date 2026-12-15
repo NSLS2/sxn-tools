@@ -129,6 +129,21 @@ sphinxcontrib-mermaid = "*"
 docs = { cmd = "sphinx-build -W --keep-going -b html docs docs/_build/html", default-environment = "docs", description = "Build the HTML documentation" }
 docs-live = { cmd = "sphinx-autobuild docs docs/_build/html", default-environment = "docs", description = "Serve the documentation with live reload" }
 
+[feature.xrt.dependencies]
+matplotlib = "*"
+numpy = "*"
+scipy = "*"
+pocl = ">=7.2,<8"
+
+# conda-forge has xrt 2.x for linux-64 and osx-64 only; osx-arm64 only gets 1.3.x
+# (PyPI has an sdist only, which uv cannot unpack). The simulation scripts shim
+# the np.int aliases that xrt 1.3.x needs with numpy>=1.24.
+[feature.xrt.target.linux-64.dependencies]
+xrt = ">=2.0.0"
+
+[feature.xrt.target.osx-arm64.dependencies]
+xrt = "*"
+
 [environments]
 # Base environments
 default = { solve-group = "default" }
@@ -147,3 +162,4 @@ py313 = { features = ["default", "terminal", "dev", "py313"], solve-group = "py3
 
 # Queueserver environment
 qs = { features = ["default", "qs"], solve-group = "qs" }
+xrt = { features = ["xrt"], solve-group = "xrt" }

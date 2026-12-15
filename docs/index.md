@@ -8,5 +8,6 @@ and the beamline collection profile.
 
 devices
 profile
+simulations
 api
 ```

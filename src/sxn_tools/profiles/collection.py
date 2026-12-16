@@ -17,7 +17,7 @@ from bluesky.utils import ProgressBarManager, ts_msg_hook
 from bluesky_tiled_plugins import TiledWriter
 from IPython.core.getipython import get_ipython
 from IPython.terminal.interactiveshell import TerminalInteractiveShell
-from nslsii import configure_bluesky_json_logging
+from nslsii import configure_bluesky_json_logging, configure_bluesky_tracing
 from nslsii.ophyd_async.devices import NSLS2StorageRing, PPSShutter, Slits
 from nslsii.ophyd_async.providers import NSLS2PathProvider
 from nslsii.suspenders import BeamCurrentSuspender
@@ -64,12 +64,18 @@ _parser.add_argument(
     action="store_true",
     help="Run the profile in mock mode with simulated devices and metadata.",
 )
+_parser.add_argument(
+    "--local-tiled",
+    action="store_true",
+    help="Use a temporary local Tiled catalog while keeping devices and metadata live.",
+)
 
-# Determine if we are running in CI/mock mode
-MOCK = _parser.parse_known_args()[0].mock
+_args, _ = _parser.parse_known_args()
+MOCK = _args.mock
+LOCAL_TILED = MOCK or _args.local_tiled
 
 # Where TiledWriter backs up documents it could not write to Tiled.
-if MOCK:
+if LOCAL_TILED:
     TILED_BACKUP_ROOT = "/tmp/bluesky-docs"
 else:
     TILED_BACKUP_ROOT = f"/nsls2/data/{TLA.lower()}/shared/config/bluesky/tiled_backup"
@@ -140,8 +146,16 @@ configure_bluesky_json_logging(
     extra_loggers=["sxn_tools"],
 )
 
+# Export OpenTelemetry spans of RunEngine runs, messages and ophyd Status objects.
+# Configured by the standard OTEL_* environment variables, e.g.
+# OTEL_EXPORTER_OTLP_ENDPOINT. In mock mode there is usually no collector, so
+# tracing is off unless OTEL_SDK_DISABLED is set.
+if MOCK:
+    os.environ.setdefault("OTEL_SDK_DISABLED", "true")
+configure_bluesky_tracing()
+
 # Set up the Tiled clients for data acquisition and reading based on the environment.
-if not MOCK:
+if not LOCAL_TILED:
     # Typically $TLA/raw. Replace with beamline-specific catalog.
     daq_tiled_catalog = f"{TLA.lower()}/raw"
 
@@ -158,7 +172,10 @@ if not MOCK:
             daq_tiled_catalog
         ]
 else:
-    tiled_writing_client = tiled_reading_client = c = simple()
+    # Live cameras write under the proposals directory; allow Tiled to read it.
+    tiled_writing_client = tiled_reading_client = c = simple(
+        readable_storage=None if MOCK else f"/nsls2/data/{TLA.lower()}/proposals"
+    )
 
 
 # Subscribe the tiled writer to the RunEngine, buffered so slow writes don't block it

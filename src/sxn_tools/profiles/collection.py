@@ -27,7 +27,7 @@ from nslsii.utils import (
     print_proposal_info,
     print_version_info,
 )
-from ophyd_async.core import init_devices, print_connection_status
+from ophyd_async.core import init_devices
 from ophyd_async.epics.adcore import ADWriterFactory, ContAcqDetector
 from ophyd_async.epics.advimba import VimbaDriverIO
 from ophyd_async.epics.motor import Motor
@@ -42,6 +42,7 @@ from sxn_tools.devices.motors import (
     M3Diagnostic,
     SineBarMirror,
 )
+from sxn_tools.utils import ConnectionRecorder
 
 # Have ophyd-async keep detector state constant when not explicitly overridden
 os.environ["OPHYD_ASYNC_PRESERVE_DETECTOR_STATE"] = "YES"
@@ -185,8 +186,9 @@ path_provider = NSLS2PathProvider(
 
 print("\nInitializing devices...\n")
 
-# Initialize all async devices within this context manager
-with init_devices(mock=MOCK, timeout=2.0, on_connect_hook=print_connection_status):
+# Initialize all async devices within this context manager, recording which connected
+connections = ConnectionRecorder()
+with init_devices(mock=MOCK, timeout=2.0, on_connect_hook=connections):
     # Storage ring device that provides ops mode and beam current information
     storage_ring = NSLS2StorageRing()
 
@@ -262,14 +264,51 @@ RE.waiting_hook = ProgressBarManager()  # type: ignore
 # Optionally enable ts_msg_hook for debugging
 # RE.msg_hook = ts_msg_hook
 
-# Add a suspender that will pause the RunEngine if the beam current drops below 100 mA
-RE.install_suspender(BeamCurrentSuspender(storage_ring, 100.0))
+# Add a suspender that will pause the RunEngine if the beam current drops below 100 mA.
+# It subscribes to the storage ring, which needs a connection to subscribe.
+if "storage_ring" in connections.connected:
+    RE.install_suspender(BeamCurrentSuspender(storage_ring, 100.0))
+else:
+    print("Beam current suspender not installed (storage_ring not connected)")
 
-# Optionally configure baseline supplemental data to include in the metadata
-# of every run. Add baseline=[<device1>, <device2>, ...] to SupplementalData as needed.
+# Record every connected beamline device (not the cameras, which are detectors) in
+# the baseline stream at the start and end of each run. Devices that failed to
+# connect are left out, so a down IOC does not fail every run. Keys are the variable
+# names that `connections` records.
+baseline_devices = {
+    "storage_ring": storage_ring,
+    "fe_shutter": fe_shutter,
+    "l1_s1_shutter": l1_s1_shutter,
+    "l1_s3_shutter": l1_s3_shutter,
+    "l1_s5_shutter": l1_s5_shutter,
+    "m1_slits": m1_slits,
+    "m2_slits": m2_slits,
+    "m3_slits_1": m3_slits_1,
+    "m3_slits_2": m3_slits_2,
+    "diag_1": diag_1,
+    "m1_diag": m1_diag,
+    "m2_diag": m2_diag,
+    "m3_diag_1": m3_diag_1,
+    "m3_diag_2": m3_diag_2,
+    "exit_slit_diag_1_yag": exit_slit_diag_1_yag,
+    "exit_slit_diag_2": exit_slit_diag_2,
+    "pa_rz": pa_rz,
+    "m1": m1,
+    "m2": m2,
+    "grating": grating,
+    "m3_1": m3_1,
+    "m3_2_ry_fine": m3_2_ry_fine,
+    "exit_slit_1": exit_slit_1,
+    "exit_slit_2": exit_slit_2,
+}
+left_out = [name for name in baseline_devices if name not in connections.connected]
+if left_out:
+    print(f"Left out of the baseline (not connected): {', '.join(left_out)}")
 sd = bpp.SupplementalData(
     baseline=[
-        storage_ring,
-    ],
+        device
+        for name, device in baseline_devices.items()
+        if name in connections.connected
+    ]
 )
 RE.preprocessors.append(sd)

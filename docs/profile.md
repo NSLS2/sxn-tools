@@ -37,3 +37,20 @@ sessions `c` reads the same catalog. With `--mock` or `--mock-tiled`, run docume
 go to a temporary local Tiled catalog that `c` can read during the session. They
 are not uploaded to the facility catalog; failed local writes are backed up under
 `/tmp/bluesky-docs`.
+
+## Baseline
+
+Every run reads the storage ring, PPS shutters, slits, diagnostic screens, mirrors,
+grating and exit slits into its `baseline` stream, once at the start and once at the
+end. The cameras are detectors and are not part of the baseline.
+
+While the devices connect, the profile prints one status line per device and records
+which connected (`sxn_tools.utils.ConnectionRecorder`). Devices that did not connect
+are left out of the baseline, so a down IOC does not fail every run, and the profile
+prints them:
+
+```text
+Left out of the baseline (not connected): m1, grating
+```
+
+Restart the profile after the IOC is back to record those devices again.

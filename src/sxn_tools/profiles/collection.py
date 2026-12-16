@@ -250,8 +250,12 @@ RE.waiting_hook = ProgressBarManager()  # type: ignore
 # Optionally enable ts_msg_hook for debugging
 # RE.msg_hook = ts_msg_hook
 
-# Add a suspender that will pause the RunEngine if the beam current drops below 100 mA
-RE.install_suspender(BeamCurrentSuspender(storage_ring, 100.0))
+# Add a suspender that will pause the RunEngine if the beam current drops below 100 mA.
+# It subscribes to the storage ring, which needs a connection to subscribe.
+if "storage_ring" in connections.connected:
+    RE.install_suspender(BeamCurrentSuspender(storage_ring, 100.0))
+else:
+    print("Beam current suspender not installed (storage_ring not connected)")
 
 # Record every connected beamline device (not the cameras, which are detectors) in
 # the baseline stream at the start and end of each run. Devices that failed to

@@ -65,17 +65,17 @@ _parser.add_argument(
     help="Run the profile in mock mode with simulated devices and metadata.",
 )
 _parser.add_argument(
-    "--mock-tiled",
+    "--local-tiled",
     action="store_true",
     help="Use a temporary local Tiled catalog while keeping devices and metadata live.",
 )
 
 _args, _ = _parser.parse_known_args()
 MOCK = _args.mock
-MOCK_TILED = MOCK or _args.mock_tiled
+LOCAL_TILED = MOCK or _args.local_tiled
 
 # Where TiledWriter backs up documents it could not write to Tiled.
-if MOCK_TILED:
+if LOCAL_TILED:
     TILED_BACKUP_ROOT = "/tmp/bluesky-docs"
 else:
     TILED_BACKUP_ROOT = f"/nsls2/data/{TLA.lower()}/shared/config/bluesky/tiled_backup"
@@ -155,7 +155,7 @@ if MOCK:
 configure_bluesky_tracing()
 
 # Set up the Tiled clients for data acquisition and reading based on the environment.
-if not MOCK_TILED:
+if not LOCAL_TILED:
     # Typically $TLA/raw. Replace with beamline-specific catalog.
     daq_tiled_catalog = f"{TLA.lower()}/raw"
 
@@ -172,7 +172,10 @@ if not MOCK_TILED:
             daq_tiled_catalog
         ]
 else:
-    tiled_writing_client = tiled_reading_client = c = simple()
+    # Live cameras write under the proposals directory; allow Tiled to read it.
+    tiled_writing_client = tiled_reading_client = c = simple(
+        readable_storage=None if MOCK else f"/nsls2/data/{TLA.lower()}/proposals"
+    )
 
 
 # Subscribe the tiled writer to the RunEngine, buffered so slow writes don't block it

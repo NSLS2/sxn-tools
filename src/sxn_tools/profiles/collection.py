@@ -196,7 +196,7 @@ print("\nInitializing devices...\n")
 
 # Initialize all async devices within this context manager, recording which connected
 connections = ConnectionRecorder()
-with init_devices(mock=MOCK, timeout=2.0, on_connect_hook=connections):
+with init_devices(mock=MOCK, timeout=10.0, on_connect_hook=connections):
     # Storage ring device that provides ops mode and beam current information
     storage_ring = NSLS2StorageRing()
 
@@ -250,7 +250,7 @@ with init_devices(mock=MOCK, timeout=2.0, on_connect_hook=connections):
     # NSLS-II electrometers (nsls2em-ioc). Acquisition keeps running; each trigger
     # reads the channel means of one block gated by the IOC's CB1 circular buffer.
     # nsls2em-ioc publishes the all-channels block on NDArray address 14.
-    em_a_1 = ContAcqQuadEM("XF:29ID1-BI{RG:A-NSLS2EM:1}", all_channels_address=14)
+    em_a_1 = ContAcqQuadEM("XF:29ID1-BI{RG:A-NSLS2EM:1}", all_channels_address=14, cb_stats_suffix="CB1:Stat1:")
     em_a_2 = ContAcqQuadEM("XF:29ID1-BI{RG:A-NSLS2EM:2}", all_channels_address=14)
     em_a_3 = ContAcqQuadEM("XF:29ID1-BI{RG:A-NSLS2EM:3}", all_channels_address=14)
     em_b_1 = ContAcqQuadEM("XF:29ID1-BI{RG:B-NSLS2EM:1}", all_channels_address=14)

@@ -259,35 +259,42 @@ else:
 
 # Record every connected beamline device (not the cameras, which are detectors) in
 # the baseline stream at the start and end of each run. Devices that failed to
-# connect are left out, so a down IOC does not fail every run.
+# connect are left out, so a down IOC does not fail every run. Keys are the variable
+# names that `connections` records.
+baseline_devices = {
+    "storage_ring": storage_ring,
+    "fe_shutter": fe_shutter,
+    "l1_s1_shutter": l1_s1_shutter,
+    "l1_s3_shutter": l1_s3_shutter,
+    "l1_s5_shutter": l1_s5_shutter,
+    "m1_slits": m1_slits,
+    "m2_slits": m2_slits,
+    "m3_slits_1": m3_slits_1,
+    "m3_slits_2": m3_slits_2,
+    "diag_1": diag_1,
+    "m1_diag": m1_diag,
+    "m2_diag": m2_diag,
+    "m3_diag_1": m3_diag_1,
+    "m3_diag_2": m3_diag_2,
+    "exit_slit_diag_1_yag": exit_slit_diag_1_yag,
+    "exit_slit_diag_2": exit_slit_diag_2,
+    "pa_rz": pa_rz,
+    "m1": m1,
+    "m2": m2,
+    "grating": grating,
+    "m3_1": m3_1,
+    "m3_2_ry_fine": m3_2_ry_fine,
+    "exit_slit_1": exit_slit_1,
+    "exit_slit_2": exit_slit_2,
+}
+left_out = [name for name in baseline_devices if name not in connections.connected]
+if left_out:
+    print(f"Left out of the baseline (not connected): {', '.join(left_out)}")
 sd = bpp.SupplementalData(
-    baseline=connections.baseline(
-        {
-            "storage_ring": storage_ring,
-            "fe_shutter": fe_shutter,
-            "l1_s1_shutter": l1_s1_shutter,
-            "l1_s3_shutter": l1_s3_shutter,
-            "l1_s5_shutter": l1_s5_shutter,
-            "m1_slits": m1_slits,
-            "m2_slits": m2_slits,
-            "m3_slits_1": m3_slits_1,
-            "m3_slits_2": m3_slits_2,
-            "diag_1": diag_1,
-            "m1_diag": m1_diag,
-            "m2_diag": m2_diag,
-            "m3_diag_1": m3_diag_1,
-            "m3_diag_2": m3_diag_2,
-            "exit_slit_diag_1_yag": exit_slit_diag_1_yag,
-            "exit_slit_diag_2": exit_slit_diag_2,
-            "pa_rz": pa_rz,
-            "m1": m1,
-            "m2": m2,
-            "grating": grating,
-            "m3_1": m3_1,
-            "m3_2_ry_fine": m3_2_ry_fine,
-            "exit_slit_1": exit_slit_1,
-            "exit_slit_2": exit_slit_2,
-        }
-    ),
+    baseline=[
+        device
+        for name, device in baseline_devices.items()
+        if name in connections.connected
+    ]
 )
 RE.preprocessors.append(sd)

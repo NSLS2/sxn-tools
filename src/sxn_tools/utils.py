@@ -1,8 +1,8 @@
 """Utility functions for the sxn_tools package."""
 
-from collections.abc import Awaitable, Mapping
+from collections.abc import Awaitable
 
-from ophyd_async.core import Device, print_connection_status
+from ophyd_async.core import print_connection_status
 
 
 class ConnectionRecorder:
@@ -14,7 +14,8 @@ class ConnectionRecorder:
     Attributes
     ----------
     connected : set[str]
-        Variable names of the devices that connected.
+        Variable names of the devices that connected, as `init_devices` passes them
+        to the hook; these can differ from ``Device.name``.
     """
 
     def __init__(self) -> None:
@@ -28,23 +29,3 @@ class ConnectionRecorder:
             self.connected.add(name)
 
         await print_connection_status(name, connect())
-
-    def baseline(self, candidates: Mapping[str, Device]) -> list[Device]:
-        """Return the candidates that connected and print the ones left out.
-
-        Parameters
-        ----------
-        candidates : Mapping[str, Device]
-            Devices to record in the baseline stream if they connected, keyed by the
-            variable name each was created under in `init_devices`. The hook records
-            connections by that name, not by ``Device.name``.
-
-        Returns
-        -------
-        list[Device]
-            The connected candidates, in their given order.
-        """
-        left_out = [name for name in candidates if name not in self.connected]
-        if left_out:
-            print(f"Left out of the baseline (not connected): {', '.join(left_out)}")
-        return [d for name, d in candidates.items() if name in self.connected]

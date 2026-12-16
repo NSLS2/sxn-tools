@@ -1,6 +1,3 @@
-from bluesky import RunEngine
-from bluesky import plans as bp
-from bluesky.preprocessors import SupplementalData
 from ophyd_async.core import (
     Device,
     DeviceConnector,
@@ -18,29 +15,13 @@ class UnreachableConnector(DeviceConnector):
         raise NotConnectedError("IOC is down")
 
 
-def test_baseline_keeps_connected_devices_and_excludes_failed_ones(capsys):
-    RE = RunEngine({})
-    documents = []
-    RE.subscribe(lambda name, doc: documents.append((name, doc)))
+async def test_records_variable_names_of_connected_devices_only():
     connections = ConnectionRecorder()
-    with init_devices(mock=True, on_connect_hook=connections):
-        # Named differently from its variable, which is what the hook records
-        motor = Motor("XF:29ID1-OP:1{PA:1-Ax:Rz}Mtr", name="pitch")
-        unreachable = Device(connector=UnreachableConnector())
+    # Exiting init_devices without raising shows the hook suppresses the failure
+    async with init_devices(mock=True, on_connect_hook=connections):
+        # init_devices finds devices by their local variable names, so they are unused.
+        # The motor is named differently from its variable, which is what is recorded.
+        motor = Motor("XF:29ID1-OP:1{PA:1-Ax:Rz}Mtr", name="pitch")  # noqa: F841
+        unreachable = Device(connector=UnreachableConnector())  # noqa: F841
 
-    baseline = connections.baseline({"motor": motor, "unreachable": unreachable})
-
-    assert baseline == [motor]
-    assert "Left out of the baseline (not connected): unreachable" in (
-        capsys.readouterr().out
-    )
-    RE.preprocessors.append(SupplementalData(baseline=baseline))
-    RE(bp.count([motor]))
-    baseline_descriptor = next(
-        doc
-        for name, doc in documents
-        if name == "descriptor" and doc["name"] == "baseline"
-    )
-    assert "pitch" in baseline_descriptor["data_keys"]
-    stop = next(doc for name, doc in documents if name == "stop")
-    assert stop["exit_status"] == "success"
+    assert connections.connected == {"motor"}

@@ -250,14 +250,14 @@ with init_devices(mock=MOCK, timeout=10.0, on_connect_hook=connections):
     # NSLS-II electrometers (nsls2em-ioc). Acquisition keeps running; each trigger
     # reads the channel means of one block gated by the IOC's CB1 circular buffer.
     # nsls2em-ioc publishes the all-channels block on NDArray address 14.
-    em_a_1 = ContAcqQuadEM("XF:29ID1-BI{RG:A-NSLS2EM:1}", all_channels_address=14, cb_stats_suffix="CB1:Stat1:")
-    em_a_2 = ContAcqQuadEM("XF:29ID1-BI{RG:A-NSLS2EM:2}", all_channels_address=14)
-    em_a_3 = ContAcqQuadEM("XF:29ID1-BI{RG:A-NSLS2EM:3}", all_channels_address=14)
-    em_b_1 = ContAcqQuadEM("XF:29ID1-BI{RG:B-NSLS2EM:1}", all_channels_address=14)
-    em_b_2 = ContAcqQuadEM("XF:29ID1-BI{RG:B-NSLS2EM:2}", all_channels_address=14)
-    em_b_3 = ContAcqQuadEM("XF:29ID1-BI{RG:B-NSLS2EM:3}", all_channels_address=14)
-    em_b_4 = ContAcqQuadEM("XF:29ID1-BI{RG:B-NSLS2EM:4}", all_channels_address=14)
-    em_c_1 = ContAcqQuadEM("XF:29ID1-BI{RG:C-NSLS2EM:1}", all_channels_address=14)
+    em_a_1 = ContAcqQuadEM("XF:29ID1-BI{RG:A-EM:1}", all_channels_address=14)
+    em_a_2 = ContAcqQuadEM("XF:29ID1-BI{RG:A-EM:2}", all_channels_address=14)
+    em_a_3 = ContAcqQuadEM("XF:29ID1-BI{RG:A-EM:3}", all_channels_address=14)
+    em_b_1 = ContAcqQuadEM("XF:29ID1-BI{RG:B-EM:1}", all_channels_address=14)
+    em_b_2 = ContAcqQuadEM("XF:29ID1-BI{RG:B-EM:2}", all_channels_address=14)
+    em_b_3 = ContAcqQuadEM("XF:29ID1-BI{RG:B-EM:3}", all_channels_address=14)
+    em_b_4 = ContAcqQuadEM("XF:29ID1-BI{RG:B-EM:4}", all_channels_address=14)
+    em_c_1 = ContAcqQuadEM("XF:29ID1-BI{RG:C-EM:1}", all_channels_address=14)
 
     # Mirrors, grating and exit slits on the Power PMAC IOCs (rga1-ppmac2,
     # rga3-ppmac4, rga3-ppmac5, rgb5-ppmac3). The piezo fine-pitch axes (Ryf, Rxf) are

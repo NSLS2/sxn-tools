@@ -29,7 +29,9 @@ dynamic = ["version"]
 dependencies = [
   "bluesky",
   "bluesky-tiled-plugins",
-  "nslsii>=0.13.0",
+  # ContAcqQuadEM (NSLS2/nslsii#268) is on nslsii main but not yet released.
+  # Replace with a released version once one is published.
+  "nslsii @ git+https://github.com/NSLS2/nslsii.git@main",
   "ophyd-async",
   # ophyd-async[ca, pva, sim]
   "aioca>=2.0a4",

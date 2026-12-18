@@ -2,7 +2,10 @@
 channels = ["conda-forge"]
 name = "sxn-tools"
 # Qt6 (pyside6) on conda-forge requires macOS >= 14
-platforms = ["linux-64", { name = "macos-arm64", subdir = "osx-arm64", macos = "14.0" }]
+platforms = [
+  "linux-64",
+  { name = "macos-arm64", subdir = "osx-arm64", macos = "14.0" },
+]
 version = "0.1.0"
 requires-pixi = ">=0.86.0"
 
@@ -16,7 +19,8 @@ bluesky-tiled-plugins = ">=2.0.16,<3"
 ca-certificates = ">=2026.11.20,<2027"
 certifi = ">=2026.11.20,<2027"
 ipython = ">=9.19.1,<10"
-nslsii = ">=0.13.1,<0.14"
+# nslsii is installed from its main branch via pyproject.toml until a release
+# includes NSLS2/nslsii#268; restore its conda-forge pin here then.
 ophyd-async = ">=0.22.0,<0.23"
 pip = ">=26.3,<27"
 python = ">=3.11,<3.14"
@@ -140,12 +144,27 @@ dev = { features = ["default", "terminal", "dev"], solve-group = "default" }
 docs = { features = ["default", "docs"], solve-group = "docs" }
 
 # Profile environment
-terminal = {features = ["default", "terminal"], solve-group = "terminal"}
+terminal = { features = ["default", "terminal"], solve-group = "terminal" }
 
 # Python version specific environments for CI
-py311 = { features = ["default", "terminal", "dev", "py311"], solve-group = "py311" }
-py312 = { features = ["default", "terminal", "dev", "py312"], solve-group = "py312" }
-py313 = { features = ["default", "terminal", "dev", "py313"], solve-group = "py313" }
+py311 = { features = [
+  "default",
+  "terminal",
+  "dev",
+  "py311",
+], solve-group = "py311" }
+py312 = { features = [
+  "default",
+  "terminal",
+  "dev",
+  "py312",
+], solve-group = "py312" }
+py313 = { features = [
+  "default",
+  "terminal",
+  "dev",
+  "py313",
+], solve-group = "py313" }
 
 # Queueserver environment
 qs = { features = ["default", "qs"], solve-group = "qs" }

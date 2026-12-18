@@ -2,7 +2,7 @@
 
 `sxn_tools.profiles.collection` is the Bluesky profile that starts the RunEngine,
 connects the devices (storage ring, PPS shutters, slits, diagnostic screens, cameras,
-mirrors, grating and exit slits) and sets up callbacks.
+electrometers, mirrors, grating and exit slits) and sets up callbacks.
 
 Start it with pixi:
 
@@ -54,3 +54,19 @@ Left out of the baseline (not connected): m1, grating
 ```
 
 Restart the profile after the IOC is back to record those devices again.
+
+## Electrometers
+
+The NSLS-II electrometers are `nslsii.ophyd_async.devices.ContAcqQuadEM` step-scan
+detectors with prefix `XF:29ID1-BI{RG:<rack>-EM:<n>}`: `em_a_1` to `em_a_3`,
+`em_b_1` to `em_b_4` and `em_c_1`.
+
+Acquisition keeps running between and during scans. Each trigger passes the next
+complete block through the IOC's `CB1:` circular buffer and reads the mean of each
+channel of that block from `CB1:Stats1:`. Events contain `<name>-current_1` to
+`<name>-current_4` (hinted), `-sum_x`, `-sum_y`, `-sum_all`, `-diff_x`, `-diff_y`,
+`-pos_x` and `-pos_y`.
+
+```python
+RE(bp.count([em_a_1], num=5))
+```

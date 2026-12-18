@@ -18,7 +18,12 @@ from bluesky_tiled_plugins import TiledWriter
 from IPython.core.getipython import get_ipython
 from IPython.terminal.interactiveshell import TerminalInteractiveShell
 from nslsii import configure_bluesky_json_logging, configure_bluesky_tracing
-from nslsii.ophyd_async.devices import NSLS2StorageRing, PPSShutter, Slits
+from nslsii.ophyd_async.devices import (
+    ContAcqQuadEM,
+    NSLS2StorageRing,
+    PPSShutter,
+    Slits,
+)
 from nslsii.ophyd_async.providers import NSLS2PathProvider
 from nslsii.suspenders import BeamCurrentSuspender
 from nslsii.utils import (
@@ -191,7 +196,7 @@ print("\nInitializing devices...\n")
 
 # Initialize all async devices within this context manager, recording which connected
 connections = ConnectionRecorder()
-with init_devices(mock=MOCK, timeout=2.0, on_connect_hook=connections):
+with init_devices(mock=MOCK, timeout=10.0, on_connect_hook=connections):
     # Storage ring device that provides ops mode and beam current information
     storage_ring = NSLS2StorageRing()
 
@@ -241,6 +246,18 @@ with init_devices(mock=MOCK, timeout=2.0, on_connect_hook=connections):
         ADWriterFactory.hdf(path_provider),
         driver_cls=VimbaDriverIO,
     )
+
+    # NSLS-II electrometers (nsls2em-ioc). Acquisition keeps running; each trigger
+    # reads the channel means of one block gated by the IOC's CB1 circular buffer.
+    # nsls2em-ioc publishes the all-channels block on NDArray address 14.
+    em_a_1 = ContAcqQuadEM("XF:29ID1-BI{RG:A-EM:1}", all_channels_address=14)
+    em_a_2 = ContAcqQuadEM("XF:29ID1-BI{RG:A-EM:2}", all_channels_address=14)
+    em_a_3 = ContAcqQuadEM("XF:29ID1-BI{RG:A-EM:3}", all_channels_address=14)
+    em_b_1 = ContAcqQuadEM("XF:29ID1-BI{RG:B-EM:1}", all_channels_address=14)
+    em_b_2 = ContAcqQuadEM("XF:29ID1-BI{RG:B-EM:2}", all_channels_address=14)
+    em_b_3 = ContAcqQuadEM("XF:29ID1-BI{RG:B-EM:3}", all_channels_address=14)
+    em_b_4 = ContAcqQuadEM("XF:29ID1-BI{RG:B-EM:4}", all_channels_address=14)
+    em_c_1 = ContAcqQuadEM("XF:29ID1-BI{RG:C-EM:1}", all_channels_address=14)
 
     # Mirrors, grating and exit slits on the Power PMAC IOCs (rga1-ppmac2,
     # rga3-ppmac4, rga3-ppmac5, rgb5-ppmac3). The piezo fine-pitch axes (Ryf, Rxf) are

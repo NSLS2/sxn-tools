@@ -7,6 +7,7 @@ and the beamline collection profile.
 :maxdepth: 2
 
 devices
+plans
 profile
 api
 ```

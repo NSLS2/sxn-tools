@@ -49,6 +49,20 @@ from sxn_tools.devices.motors import (
 )
 from sxn_tools.utils import ConnectionRecorder
 
+# isort: split
+# Plans offered by the queue server, which discovers plans only among objects bound
+# by name in this namespace (the `bp`/`bps` modules are not searched). Add the plans
+# the queue should offer to this block.
+from bluesky.plan_stubs import mv, mvr
+from bluesky.plans import count, grid_scan, list_scan, rel_scan, scan
+
+from sxn_tools.plans.commissioning import (
+    align,
+    knife_edge_scan,
+    mirror_pitch_scan,
+    snapshot,
+)
+
 # Have ophyd-async keep detector state constant when not explicitly overridden
 os.environ["OPHYD_ASYNC_PRESERVE_DETECTOR_STATE"] = "YES"
 

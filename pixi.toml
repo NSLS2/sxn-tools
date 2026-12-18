@@ -19,8 +19,8 @@ bluesky-tiled-plugins = ">=2.0.16,<3"
 ca-certificates = ">=2026.11.20,<2027"
 certifi = ">=2026.11.20,<2027"
 ipython = ">=9.19.1,<10"
-# nslsii is pinned to a git commit in pyproject.toml until NSLS2/nslsii#268 is
-# released; restore its conda-forge pin here then.
+# nslsii is installed from its main branch via pyproject.toml until a release
+# includes NSLS2/nslsii#268; restore its conda-forge pin here then.
 ophyd-async = ">=0.22.0,<0.23"
 pip = ">=26.3,<27"
 python = ">=3.11,<3.14"

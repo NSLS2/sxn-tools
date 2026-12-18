@@ -29,9 +29,9 @@ dynamic = ["version"]
 dependencies = [
   "bluesky",
   "bluesky-tiled-plugins",
-  # Temporary pin to the head of NSLS2/nslsii#268 (QuadEM/ContAcqQuadEM devices).
-  # Replace with a released version once it is merged and published.
-  "nslsii @ git+https://github.com/NSLS2/nslsii.git@eab51899d6ec95b3329afd47efd96cbf83b5987c",
+  # ContAcqQuadEM (NSLS2/nslsii#268) is on nslsii main but not yet released.
+  # Replace with a released version once one is published.
+  "nslsii @ git+https://github.com/NSLS2/nslsii.git@main",
   "ophyd-async",
   # ophyd-async[ca, pva, sim]
   "aioca>=2.0a4",

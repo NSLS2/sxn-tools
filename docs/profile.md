@@ -58,7 +58,7 @@ Restart the profile after the IOC is back to record those devices again.
 ## Electrometers
 
 The NSLS-II electrometers are `nslsii.ophyd_async.devices.ContAcqQuadEM` step-scan
-detectors with prefix `XF:29ID1-BI{RG:<rack>-NSLS2EM:<n>}`: `em_a_1` to `em_a_3`,
+detectors with prefix `XF:29ID1-BI{RG:<rack>-EM:<n>}`: `em_a_1` to `em_a_3`,
 `em_b_1` to `em_b_4` and `em_c_1`.
 
 Acquisition keeps running between and during scans. Each trigger passes the next

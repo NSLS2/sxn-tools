@@ -1,7 +1,8 @@
 import pytest
+from nslsii.ophyd_async.devices import Encoder
 from ophyd_async.core import init_devices
 
-from sxn_tools.devices.motors import Encoder, ExitSlit, FivePointMirror, SineBarMirror
+from sxn_tools.devices.motors import ExitSlit, FivePointMirror, SineBarMirror
 
 
 def _record(source: str) -> str:

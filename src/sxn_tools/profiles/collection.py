@@ -17,8 +17,13 @@ from bluesky.utils import ProgressBarManager, ts_msg_hook
 from bluesky_tiled_plugins import TiledWriter
 from IPython.core.getipython import get_ipython
 from IPython.terminal.interactiveshell import TerminalInteractiveShell
-from nslsii import configure_bluesky_json_logging
-from nslsii.ophyd_async.devices import NSLS2StorageRing, PPSShutter, Slits
+from nslsii import configure_bluesky_json_logging, configure_bluesky_tracing
+from nslsii.ophyd_async.devices import (
+    ContAcqQuadEM,
+    NSLS2StorageRing,
+    PPSShutter,
+    Slits,
+)
 from nslsii.ophyd_async.providers import NSLS2PathProvider
 from nslsii.suspenders import BeamCurrentSuspender
 from nslsii.utils import (
@@ -27,7 +32,7 @@ from nslsii.utils import (
     print_proposal_info,
     print_version_info,
 )
-from ophyd_async.core import init_devices, print_connection_status
+from ophyd_async.core import init_devices
 from ophyd_async.epics.adcore import ADWriterFactory, ContAcqDetector
 from ophyd_async.epics.advimba import VimbaDriverIO
 from ophyd_async.epics.motor import Motor
@@ -42,6 +47,7 @@ from sxn_tools.devices.motors import (
     M3Diagnostic,
     SineBarMirror,
 )
+from sxn_tools.utils import ConnectionRecorder
 
 # isort: split
 # Plans offered by the queue server, which discovers plans only among objects bound
@@ -77,16 +83,18 @@ _parser.add_argument(
     action="store_true",
     help="Run the profile in mock mode with simulated devices and metadata.",
 )
+_parser.add_argument(
+    "--local-tiled",
+    action="store_true",
+    help="Use a temporary local Tiled catalog while keeping devices and metadata live.",
+)
 
-# Mock mode is on with `--mock` or BS_MOCK=1. The queue server worker inherits the
-# arguments of start-re-manager, so it can only be switched by BS_MOCK.
-_bs_mock = os.environ.get("BS_MOCK", "0")
-if _bs_mock not in ("0", "1"):
-    raise RuntimeError(f"BS_MOCK must be 0 or 1, not {_bs_mock!r}.")
-MOCK = _parser.parse_known_args()[0].mock or _bs_mock == "1"
+_args, _ = _parser.parse_known_args()
+MOCK = _args.mock
+LOCAL_TILED = MOCK or _args.local_tiled
 
 # Where TiledWriter backs up documents it could not write to Tiled.
-if MOCK:
+if LOCAL_TILED:
     TILED_BACKUP_ROOT = "/tmp/bluesky-docs"
 else:
     TILED_BACKUP_ROOT = f"/nsls2/data/{TLA.lower()}/shared/config/bluesky/tiled_backup"
@@ -157,8 +165,16 @@ configure_bluesky_json_logging(
     extra_loggers=["sxn_tools"],
 )
 
+# Export OpenTelemetry spans of RunEngine runs, messages and ophyd Status objects.
+# Configured by the standard OTEL_* environment variables, e.g.
+# OTEL_EXPORTER_OTLP_ENDPOINT. In mock mode there is usually no collector, so
+# tracing is off unless OTEL_SDK_DISABLED is set.
+if MOCK:
+    os.environ.setdefault("OTEL_SDK_DISABLED", "true")
+configure_bluesky_tracing()
+
 # Set up the Tiled clients for data acquisition and reading based on the environment.
-if not MOCK:
+if not LOCAL_TILED:
     # Typically $TLA/raw. Replace with beamline-specific catalog.
     daq_tiled_catalog = f"{TLA.lower()}/raw"
 
@@ -175,7 +191,10 @@ if not MOCK:
             daq_tiled_catalog
         ]
 else:
-    tiled_writing_client = tiled_reading_client = c = simple()
+    # Live cameras write under the proposals directory; allow Tiled to read it.
+    tiled_writing_client = tiled_reading_client = c = simple(
+        readable_storage=None if MOCK else f"/nsls2/data/{TLA.lower()}/proposals"
+    )
 
 
 # Subscribe the tiled writer to the RunEngine, buffered so slow writes don't block it
@@ -189,8 +208,9 @@ path_provider = NSLS2PathProvider(
 
 print("\nInitializing devices...\n")
 
-# Initialize all async devices within this context manager
-with init_devices(mock=MOCK, timeout=2.0, on_connect_hook=print_connection_status):
+# Initialize all async devices within this context manager, recording which connected
+connections = ConnectionRecorder()
+with init_devices(mock=MOCK, timeout=10.0, on_connect_hook=connections):
     # Storage ring device that provides ops mode and beam current information
     storage_ring = NSLS2StorageRing()
 
@@ -241,6 +261,18 @@ with init_devices(mock=MOCK, timeout=2.0, on_connect_hook=print_connection_statu
         driver_cls=VimbaDriverIO,
     )
 
+    # NSLS-II electrometers (nsls2em-ioc). Acquisition keeps running; each trigger
+    # reads the channel means of one block gated by the IOC's CB1 circular buffer.
+    # nsls2em-ioc publishes the all-channels block on NDArray address 14.
+    em_a_1 = ContAcqQuadEM("XF:29ID1-BI{RG:A-EM:1}", all_channels_address=14)
+    em_a_2 = ContAcqQuadEM("XF:29ID1-BI{RG:A-EM:2}", all_channels_address=14)
+    em_a_3 = ContAcqQuadEM("XF:29ID1-BI{RG:A-EM:3}", all_channels_address=14)
+    em_b_1 = ContAcqQuadEM("XF:29ID1-BI{RG:B-EM:1}", all_channels_address=14)
+    em_b_2 = ContAcqQuadEM("XF:29ID1-BI{RG:B-EM:2}", all_channels_address=14)
+    em_b_3 = ContAcqQuadEM("XF:29ID1-BI{RG:B-EM:3}", all_channels_address=14)
+    em_b_4 = ContAcqQuadEM("XF:29ID1-BI{RG:B-EM:4}", all_channels_address=14)
+    em_c_1 = ContAcqQuadEM("XF:29ID1-BI{RG:C-EM:1}", all_channels_address=14)
+
     # Mirrors, grating and exit slits on the Power PMAC IOCs (rga1-ppmac2,
     # rga3-ppmac4, rga3-ppmac5, rgb5-ppmac3). The piezo fine-pitch axes (Ryf, Rxf) are
     # served by the a-nfak IOCs; branch 2 has only its M3 piezo so far.
@@ -266,14 +298,51 @@ RE.waiting_hook = ProgressBarManager()  # type: ignore
 # Optionally enable ts_msg_hook for debugging
 # RE.msg_hook = ts_msg_hook
 
-# Add a suspender that will pause the RunEngine if the beam current drops below 100 mA
-RE.install_suspender(BeamCurrentSuspender(storage_ring, 100.0))
+# Add a suspender that will pause the RunEngine if the beam current drops below 100 mA.
+# It subscribes to the storage ring, which needs a connection to subscribe.
+if "storage_ring" in connections.connected:
+    RE.install_suspender(BeamCurrentSuspender(storage_ring, 100.0))
+else:
+    print("Beam current suspender not installed (storage_ring not connected)")
 
-# Optionally configure baseline supplemental data to include in the metadata
-# of every run. Add baseline=[<device1>, <device2>, ...] to SupplementalData as needed.
+# Record every connected beamline device (not the cameras, which are detectors) in
+# the baseline stream at the start and end of each run. Devices that failed to
+# connect are left out, so a down IOC does not fail every run. Keys are the variable
+# names that `connections` records.
+baseline_devices = {
+    "storage_ring": storage_ring,
+    "fe_shutter": fe_shutter,
+    "l1_s1_shutter": l1_s1_shutter,
+    "l1_s3_shutter": l1_s3_shutter,
+    "l1_s5_shutter": l1_s5_shutter,
+    "m1_slits": m1_slits,
+    "m2_slits": m2_slits,
+    "m3_slits_1": m3_slits_1,
+    "m3_slits_2": m3_slits_2,
+    "diag_1": diag_1,
+    "m1_diag": m1_diag,
+    "m2_diag": m2_diag,
+    "m3_diag_1": m3_diag_1,
+    "m3_diag_2": m3_diag_2,
+    "exit_slit_diag_1_yag": exit_slit_diag_1_yag,
+    "exit_slit_diag_2": exit_slit_diag_2,
+    "pa_rz": pa_rz,
+    "m1": m1,
+    "m2": m2,
+    "grating": grating,
+    "m3_1": m3_1,
+    "m3_2_ry_fine": m3_2_ry_fine,
+    "exit_slit_1": exit_slit_1,
+    "exit_slit_2": exit_slit_2,
+}
+left_out = [name for name in baseline_devices if name not in connections.connected]
+if left_out:
+    print(f"Left out of the baseline (not connected): {', '.join(left_out)}")
 sd = bpp.SupplementalData(
     baseline=[
-        storage_ring,
-    ],
+        device
+        for name, device in baseline_devices.items()
+        if name in connections.connected
+    ]
 )
 RE.preprocessors.append(sd)

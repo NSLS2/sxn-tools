@@ -224,3 +224,6 @@ docs/apidocs/
 
 # Queue server lists of existing plans and devices (pixi run qs-backend)
 .qserver/
+#
+# vscode
+.vscode/

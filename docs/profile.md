@@ -41,9 +41,8 @@ are not uploaded to the facility catalog; failed local writes are backed up unde
 ## Baseline
 
 Every run reads the storage ring, PPS shutters, slits, diagnostic screens, mirrors,
-grating, exit slits and thermocouples (see [Devices](devices.md)) into its `baseline`
-stream, once at the start and once at the end. The cameras are detectors and are not
-part of the baseline.
+grating, exit slits and thermocouples into its `baseline` stream, once at the start and
+once at the end. The cameras are detectors and are not part of the baseline.
 
 While the devices connect, the profile prints one status line per device and records
 which connected (`sxn_tools.utils.ConnectionRecorder`). Devices that did not connect
@@ -55,14 +54,6 @@ Left out of the baseline (not connected): m1, grating
 ```
 
 Restart the profile after the IOC is back to record those devices again.
-
-## Thermocouple monitors
-
-To also record the thermocouples continuously during runs, call
-`monitor_thermocouples()`. Each of the 56 channels then becomes its own
-`<channel>_monitor` stream, for example `thermocouples-gpio1_pos3_ch5_monitor`, in every
-following run. `monitor_thermocouples(False)` turns this off again; it is off when the
-profile starts.
 
 ## Electrometers
 

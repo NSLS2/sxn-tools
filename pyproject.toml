@@ -29,9 +29,9 @@ dynamic = ["version"]
 dependencies = [
   "bluesky",
   "bluesky-tiled-plugins",
-  # ContAcqQuadEM (NSLS2/nslsii#268) is on nslsii main but not yet released.
-  # Replace with a released version once one is published.
-  "nslsii @ git+https://github.com/NSLS2/nslsii.git@main",
+  # Head of the unmerged BeckhoffGPIO PR (NSLS2/nslsii#329); switch back to main once
+  # it merges, and to a release once one includes it and ContAcqQuadEM (#268).
+  "nslsii @ git+https://github.com/NSLS2/nslsii.git@dde0d3a0aa6f2a24860e56f03187858df945ab45",
   "ophyd-async",
   # ophyd-async[ca, pva, sim]
   "aioca>=2.0a4",
@@ -148,6 +148,8 @@ source = ["src"]
 [tool.ruff]
 target-version = "py311"
 line-length = 88
+# Only src/ holds first-party packages; checkouts in the repo root (e.g. nslsii/) don't
+src = ["src"]
 lint.select = [
   "B",       # flake8-bugbear
   "C4",      # flake8-comprehensions

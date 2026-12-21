@@ -19,6 +19,7 @@ from IPython.core.getipython import get_ipython
 from IPython.terminal.interactiveshell import TerminalInteractiveShell
 from nslsii import configure_bluesky_json_logging, configure_bluesky_tracing
 from nslsii.ophyd_async.devices import (
+    BeckhoffGPIO,
     ContAcqQuadEM,
     NSLS2StorageRing,
     PPSShutter,
@@ -47,7 +48,6 @@ from sxn_tools.devices.motors import (
     M3Diagnostic,
     SineBarMirror,
 )
-from sxn_tools.devices.thermocouples import Thermocouples
 from sxn_tools.utils import ConnectionRecorder
 
 # Have ophyd-async keep detector state constant when not explicitly overridden
@@ -271,10 +271,11 @@ with init_devices(mock=MOCK, timeout=10.0, on_connect_hook=connections):
     exit_slit_1 = ExitSlit("XF:29ID1-OP:1{Slt:1")
     exit_slit_2 = ExitSlit("XF:29ID1-OP:2{Slt:1")
 
-    # Mirror and grating thermocouples on the GPIO IOCs. Every channel can also be
-    # recorded continuously during runs, each as its own "<channel>_monitor" stream:
-    # call monitor_thermocouples() (off by default).
-    thermocouples = Thermocouples()
+    # Mirror and grating thermocouples: only the EL3318 terminals of the GPIO couplers
+    gpio_a_1 = BeckhoffGPIO(
+        "XF:29ID1-ES", "GPIO:1", dict.fromkeys(range(1, 7), "EL3318")
+    )
+    gpio_b_1 = BeckhoffGPIO("XF:29ID1-ES", "GPIO:2", {1: "EL3318"})
 
 # Subscribe the best effort callback
 bec = BestEffortCallback()
@@ -326,7 +327,8 @@ baseline_devices = {
     "m3_2_ry_fine": m3_2_ry_fine,
     "exit_slit_1": exit_slit_1,
     "exit_slit_2": exit_slit_2,
-    "thermocouples": thermocouples,
+    "gpio_a_1": gpio_a_1,
+    "gpio_b_1": gpio_b_1,
 }
 left_out = [name for name in baseline_devices if name not in connections.connected]
 if left_out:
@@ -339,17 +341,3 @@ sd = bpp.SupplementalData(
     ]
 )
 RE.preprocessors.append(sd)
-
-
-def monitor_thermocouples(enable: bool = True) -> None:
-    """Record every thermocouple channel as a monitor stream of the following runs.
-
-    Parameters
-    ----------
-    enable : bool
-        Add the channels to ``sd.monitors`` if true, remove them if false.
-    """
-    channels = list(thermocouples.channels.values())
-    sd.monitors = [signal for signal in sd.monitors if signal not in channels]
-    if enable:
-        sd.monitors.extend(channels)

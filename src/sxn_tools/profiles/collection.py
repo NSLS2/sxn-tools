@@ -271,11 +271,16 @@ with init_devices(mock=MOCK, timeout=10.0, on_connect_hook=connections):
     exit_slit_1 = ExitSlit("XF:29ID1-OP:1{Slt:1")
     exit_slit_2 = ExitSlit("XF:29ID1-OP:2{Slt:1")
 
-    # Mirror and grating thermocouples: only the EL3318 terminals of the GPIO couplers
+    # GPIO couplers (ioc_host_vars gpio-a-1 and gpio-b-1): mirror and grating
+    # thermocouples (EL3318), digital inputs (EL1808) and digital outputs (EL2808)
     gpio_a_1 = BeckhoffGPIO(
-        "XF:29ID1-ES", "GPIO:1", dict.fromkeys(range(1, 7), "EL3318")
+        "XF:29ID1-ES",
+        "GPIO:1",
+        {**dict.fromkeys(range(1, 7), "EL3318"), 7: "EL1808", 8: "EL2808"},
     )
-    gpio_b_1 = BeckhoffGPIO("XF:29ID1-ES", "GPIO:2", {1: "EL3318"})
+    gpio_b_1 = BeckhoffGPIO(
+        "XF:29ID1-ES", "GPIO:2", {1: "EL3318", 2: "EL1808", 3: "EL1808", 4: "EL2808"}
+    )
 
 # Subscribe the best effort callback
 bec = BestEffortCallback()

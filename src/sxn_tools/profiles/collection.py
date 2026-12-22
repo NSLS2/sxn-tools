@@ -19,6 +19,7 @@ from IPython.core.getipython import get_ipython
 from IPython.terminal.interactiveshell import TerminalInteractiveShell
 from nslsii import configure_bluesky_json_logging, configure_bluesky_tracing
 from nslsii.ophyd_async.devices import (
+    BeckhoffGPIO,
     ContAcqQuadEM,
     NSLS2StorageRing,
     PPSShutter,
@@ -270,6 +271,17 @@ with init_devices(mock=MOCK, timeout=10.0, on_connect_hook=connections):
     exit_slit_1 = ExitSlit("XF:29ID1-OP:1{Slt:1")
     exit_slit_2 = ExitSlit("XF:29ID1-OP:2{Slt:1")
 
+    # GPIO couplers (ioc_host_vars gpio-a-1 and gpio-b-1): mirror and grating
+    # thermocouples (EL3318), digital inputs (EL1808) and digital outputs (EL2808)
+    gpio_a_1 = BeckhoffGPIO(
+        "XF:29ID1-ES",
+        "GPIO:1",
+        {**dict.fromkeys(range(1, 7), "EL3318"), 7: "EL1808", 8: "EL2808"},
+    )
+    gpio_b_1 = BeckhoffGPIO(
+        "XF:29ID1-ES", "GPIO:2", {1: "EL3318", 2: "EL1808", 3: "EL1808", 4: "EL2808"}
+    )
+
 # Subscribe the best effort callback
 bec = BestEffortCallback()
 RE.subscribe(bec)
@@ -320,6 +332,8 @@ baseline_devices = {
     "m3_2_ry_fine": m3_2_ry_fine,
     "exit_slit_1": exit_slit_1,
     "exit_slit_2": exit_slit_2,
+    "gpio_a_1": gpio_a_1,
+    "gpio_b_1": gpio_b_1,
 }
 left_out = [name for name in baseline_devices if name not in connections.connected]
 if left_out:

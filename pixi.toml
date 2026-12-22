@@ -67,15 +67,7 @@ bluesky-queueserver-api = ">=0.0.14, <0.1.0"
 [feature.qs.tasks.qs-backend]
 description = "Start the queue server RE Manager with the collection profile"
 default-environment = "qs"
-cmd = """mkdir -p .qserver && start-re-manager \
-  --startup-script src/sxn_tools/profiles/collection.py \
-  --user-group-permissions src/sxn_tools/profiles/user_group_permissions.yaml \
-  --existing-plans-devices .qserver/existing_plans_and_devices.yaml \
-  --update-existing-plans-devices ENVIRONMENT_OPEN \
-  --redis-addr localhost:6379 \
-  --zmq-control-addr tcp://127.0.0.1:60615 \
-  --zmq-info-addr tcp://127.0.0.1:60625 \
-  --zmq-publish-console ON"""
+cmd = "sh scripts/qs-backend.sh"
 
 [feature.qs.tasks.qs-backend.env]
 BEAMLINE_ACRONYM = "SXN"

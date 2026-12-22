@@ -55,7 +55,9 @@ from sxn_tools.utils import ConnectionRecorder
 # by name in this namespace (the `bp`/`bps` modules are not searched). Add the plans
 # the queue should offer to this block.
 from bluesky.plan_stubs import mv, mvr
-from bluesky.plans import count, grid_scan, list_scan, rel_scan, scan
+from bluesky.plans import count, list_scan, rel_scan, scan
+
+from sxn_tools.plans import grid_scan
 
 # Have ophyd-async keep detector state constant when not explicitly overridden
 os.environ["OPHYD_ASYNC_PRESERVE_DETECTOR_STATE"] = "YES"

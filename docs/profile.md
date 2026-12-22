@@ -94,14 +94,15 @@ Defaults set by `qs-backend`:
 | Setting | Value |
 |---|---|
 | Queue Redis | `localhost:6379` |
+| Queue Redis key prefix | `sxn_mock` with `BS_MOCK=1`, otherwise `sxn_live` |
 | 0MQ control address | `tcp://127.0.0.1:60615` |
 | 0MQ info address (console output published) | `tcp://127.0.0.1:60625` |
 | User group permissions | `src/sxn_tools/profiles/user_group_permissions.yaml` |
-| Existing plans and devices | `.qserver/existing_plans_and_devices.yaml` |
+| Existing plans and devices | `.qserver/<mode>/existing_plans_and_devices.yaml` (`mock` or `live`) |
 
 Arguments after the task name are appended to `start-re-manager`, and a repeated
 option overrides the default, for example
-`pixi run -e qs qs-backend --redis-addr localhost:60700 --zmq-control-addr tcp://*:60615`.
+`pixi run -e qs qs-backend --redis-addr localhost:60700 --zmq-control-addr tcp://127.0.0.1:60715`.
 The 0MQ sockets are unauthenticated, so they listen only on the loopback interface by
 default; `qs-server` is the network-facing frontend. It connects to
 `tcp://localhost:60615` and `tcp://localhost:60625`; to change that, point
@@ -117,7 +118,7 @@ every group and excludes the PPS shutters, which are never operated from the que
 execution.
 
 On every environment open the RE Manager rewrites
-`.qserver/existing_plans_and_devices.yaml` from the profile
+`.qserver/<mode>/existing_plans_and_devices.yaml` from the profile
 (`--update-existing-plans-devices ENVIRONMENT_OPEN`). The file is not checked in; it
 lets the manager validate queue items while no environment is open, and is empty until
 the environment is first opened.

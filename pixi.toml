@@ -60,7 +60,7 @@ bluesky-widgets = ">=0.0.18,<0.1"
 pyqt = ">=5.15,<6"
 qtpy = ">=2.4.3,<3"
 
-# RE Manager with the collection profile; see docs/profile.md. Set BS_MOCK=1 for mock
+# RE Manager with the collection profile. Set BS_MOCK=1 for mock
 # mode. Extra arguments are appended, so a repeated option overrides the default here,
 # e.g. `pixi run qs-backend --redis-addr localhost:60700`.
 # Redis: queue server 0.0.27 cannot connect with TLS, so the queue lives in a plain

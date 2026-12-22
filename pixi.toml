@@ -55,6 +55,10 @@ description = "Run all CI and docs jobs locally with act"
 bluesky-httpserver = ">=0.0.15, <0.1.0"
 bluesky-queueserver = ">=0.0.27, <0.1.0"
 bluesky-queueserver-api = ">=0.0.14, <0.1.0"
+bluesky-widgets = ">=0.0.18,<0.1"
+# queue-monitor 0.0.18 passes Qt5 check-state enums to boolean widget setters.
+pyqt = ">=5.15,<6"
+qtpy = ">=2.4.3,<3"
 
 # RE Manager with the collection profile; see docs/profile.md. Set BS_MOCK=1 for mock
 # mode. Extra arguments are appended, so a repeated option overrides the default here,

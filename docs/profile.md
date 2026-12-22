@@ -82,6 +82,7 @@ Manager, then optionally the HTTP server, from the repository root:
 ```bash
 pixi run -e qs qs-backend   # RE Manager; loads the profile when the environment opens
 pixi run -e qs qs-server    # HTTP server on localhost:60610
+pixi run -e qs queue-monitor  # Graphical client; connects directly to the local manager
 ```
 
 `qs-backend` loads `src/sxn_tools/profiles/collection.py` in the RE Worker each time

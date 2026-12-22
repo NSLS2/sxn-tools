@@ -13,6 +13,12 @@ cd sxn-tools
 BS_PROFILE=collection pixi run start --mock
 ```
 
+**Live devices, local Tiled** — for testing, add `--local-tiled` to start a local Tiled catalog instead of the facility one. Devices stay live, and run documents go to the temporary local catalog (readable with `c`) and are not uploaded:
+
+```bash
+BS_PROFILE=collection pixi run start --local-tiled
+```
+
 **At the beamline** — from your configured beamline shell, start with live hardware:
 
 ```bash

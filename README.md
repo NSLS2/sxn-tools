@@ -50,7 +50,12 @@ details.
 ```bash
 pixi run -e qs qs-backend   # RE Manager using the collection profile
 pixi run -e qs qs-server    # HTTP server on localhost:60610
+pixi run -e qs queue-monitor  # Graphical queue client
 ```
+
+The RE Manager needs a Redis server without TLS on `localhost:6379`. Set `BS_MOCK=1`
+to run the queue with simulated devices; see the
+[profile documentation](https://nsls2.github.io/sxn-tools/profile.html#queue-server).
 
 ## Development
 

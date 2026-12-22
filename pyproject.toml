@@ -115,13 +115,14 @@ packages = ["src/sxn_tools"]
 
 [tool.pyright]
 typeCheckingMode = "standard"
+ignore = ["docs/_ext"]
 
 [tool.pytest.ini_options]
 # Run pytest with all our checkers, and don't spam us with massive tracebacks on error
 addopts = """
     --tb=native -vv --strict-markers --doctest-modules
     --doctest-glob="*.rst" --doctest-glob="*.md"
-    --ignore=docs/examples --ignore=docs/_scripts --ignore=docs/_build --ignore=docs/conf.py
+    --ignore=docs/examples --ignore=docs/_scripts --ignore=docs/_ext --ignore=docs/_build --ignore=docs/conf.py
     --ignore=src/sxn_tools/profiles
     """
 # https://iscinumpy.gitlab.io/post/bound-version-constraints/#watch-for-warnings

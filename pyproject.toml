@@ -78,8 +78,10 @@ dev = [
   "tiled[client,server]",
 ]
 docs = [
-  "pydata-sphinx-theme>=0.12",
+  "linkify-it-py",
   "myst-parser",
+  "pydata-sphinx-theme",
+  "sphinx",
   "sphinx-autobuild",
   "sphinx-autodoc2",
   "sphinxcontrib-mermaid",
@@ -119,7 +121,8 @@ typeCheckingMode = "standard"
 addopts = """
     --tb=native -vv --strict-markers --doctest-modules
     --doctest-glob="*.rst" --doctest-glob="*.md"
-    --ignore=docs/examples --ignore=docs/_scripts --ignore=src/sxn_tools/profiles
+    --ignore=docs/examples --ignore=docs/_scripts --ignore=docs/_build --ignore=docs/conf.py
+    --ignore=src/sxn_tools/profiles
     """
 # https://iscinumpy.gitlab.io/post/bound-version-constraints/#watch-for-warnings
 filterwarnings = [

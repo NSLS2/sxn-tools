@@ -22,6 +22,10 @@ devices, Redis metadata, and the normal detector file paths:
 BS_PROFILE=collection pixi run -e terminal start --local-tiled
 ```
 
+The `start` and `qs-backend` tasks preset `BEAMLINE_ACRONYM=SXN` and use
+`xf29id1-sxn-redis1.nsls2.bnl.gov:6380` for RunEngine metadata. The queue needs a
+separate Redis server without TLS on `localhost:6379`, including in mock mode.
+
 The profile reads these environment variables:
 
 | Variable | Purpose |

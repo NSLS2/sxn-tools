@@ -1,6 +1,10 @@
 """Sphinx configuration for sxn-tools."""
 
+import sys
 from importlib.metadata import version as _version
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "_ext"))
 
 project = "sxn-tools"
 copyright = "2026, Brookhaven National Laboratory"
@@ -48,6 +52,8 @@ autodoc2_packages = [
 ]
 autodoc2_output_dir = "api"
 autodoc2_render_plugin = "myst"
+# The generated pages are Markdown; the Python docstrings use NumPy sections.
+autodoc2_docstring_parser_regexes = [(r".*", "numpy_docstring")]
 autodoc2_hidden_objects = {"private", "dunder", "inherited"}
 python_maximum_signature_line_length = 88
 

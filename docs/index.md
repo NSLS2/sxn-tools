@@ -1,13 +1,13 @@
 # sxn-tools
 
-Tools for the NSLS-II SXN (29-ID-1) beamline: ophyd-async devices, Bluesky plans
-and the beamline collection profile.
+Bluesky at the NSLS-II SXN beamline (29-ID-1).
 
 ```{toctree}
 :maxdepth: 2
+:titlesonly:
 
-devices
-profile
-development
-api
+tutorial
+guides
+reference
+explanation
 ```

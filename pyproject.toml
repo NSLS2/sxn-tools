@@ -29,9 +29,8 @@ dynamic = ["version"]
 dependencies = [
   "bluesky",
   "bluesky-tiled-plugins",
-  # Head of the unmerged BeckhoffGPIO PR (NSLS2/nslsii#329); switch back to main once
-  # it merges, and to a release once one includes it and ContAcqQuadEM (#268).
-  "nslsii @ git+https://github.com/NSLS2/nslsii.git@dde0d3a0aa6f2a24860e56f03187858df945ab45",
+  # Switch to a release once it includes BeckhoffGPIO (#329) and ContAcqQuadEM (#268).
+  "nslsii @ git+https://github.com/NSLS2/nslsii.git@main",
   "ophyd-async",
   # ophyd-async[ca, pva, sim]
   "aioca>=2.0a4",

@@ -2,7 +2,8 @@
 
 `sxn_tools.profiles.collection` is the Bluesky profile that starts the RunEngine,
 connects the devices (storage ring, PPS shutters, slits, diagnostic screens, cameras,
-electrometers, mirrors, grating, exit slits and GPIO couplers) and sets up callbacks.
+electrometers, mirrors, grating, exit slits, GPIO couplers, fast shutters, filter wheels
+and gate valve status) and sets up callbacks.
 
 Start it with pixi:
 
@@ -41,8 +42,9 @@ are not uploaded to the facility catalog; failed local writes are backed up unde
 ## Baseline
 
 Every run reads the storage ring, PPS shutters, slits, diagnostic screens, mirrors,
-grating, exit slits and GPIO couplers into its `baseline` stream, once at the start and
-once at the end. The cameras are detectors and are not part of the baseline.
+grating, exit slits, GPIO couplers, filter wheels and gate valve statuses into its
+`baseline` stream, once at the start and once at the end. Cameras and fast shutters are
+not part of the baseline; boundary readings do not show shutter position during exposure.
 
 While the devices connect, the profile prints one status line per device and records
 which connected (`sxn_tools.utils.ConnectionRecorder`). Devices that did not connect

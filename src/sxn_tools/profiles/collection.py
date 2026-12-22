@@ -325,7 +325,7 @@ if "storage_ring" in connections.connected:
 else:
     print("Beam current suspender not installed (storage_ring not connected)")
 
-# Record every connected beamline device (not the cameras, which are detectors) in
+# Record the selected connected beamline devices in
 # the baseline stream at the start and end of each run. Devices that failed to
 # connect are left out, so a down IOC does not fail every run. Keys are the variable
 # names that `connections` records.
@@ -356,6 +356,21 @@ baseline_devices = {
     "exit_slit_2": exit_slit_2,
     "gpio_a_1": gpio_a_1,
     "gpio_b_1": gpio_b_1,
+    "filter_wheel_1": filter_wheel_1,
+    "filter_wheel_2": filter_wheel_2,
+    "gv_a_diag_1": gv_a_diag_1,
+    "gv_a_mir_1": gv_a_mir_1,
+    "gv_diag_m1": gv_diag_m1,
+    "gv_mir_2": gv_mir_2,
+    "gv_diag_m2": gv_diag_m2,
+    "gv_mir_3_1": gv_mir_3_1,
+    "gv_ps_1_1": gv_ps_1_1,
+    "gv_slt_1_1": gv_slt_1_1,
+    "gv_gc_1_1": gv_gc_1_1,
+    "gv_ps_2_1": gv_ps_2_1,
+    "gv_mir_3_2": gv_mir_3_2,
+    "gv_ps_1_2": gv_ps_1_2,
+    "gv_ps_2_2": gv_ps_2_2,
 }
 left_out = [name for name in baseline_devices if name not in connections.connected]
 if left_out:

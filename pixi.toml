@@ -75,6 +75,8 @@ cmd = "sh scripts/qs-backend.sh"
 
 [feature.qs.tasks.qs-backend.env]
 BEAMLINE_ACRONYM = "SXN"
+REDIS_HOST = "xf29id1-sxn-redis1.nsls2.bnl.gov"
+REDIS_PORT = "6380"
 
 # HTTP frontend for the RE Manager started by qs-backend. Override the 0MQ addresses
 # with a config file in QSERVER_HTTP_SERVER_CONFIG (qserver_zmq_configuration).

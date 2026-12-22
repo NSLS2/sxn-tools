@@ -5,6 +5,11 @@
 # Apple Silicon, and act ignores host-mode platforms in a project .actrc.
 set -eu
 
+if [ -z "${1:-}" ]; then
+    echo "Usage: $0 <workflow-file> [act args...]" >&2
+    exit 2
+fi
+
 if command -v act >/dev/null 2>&1; then
     ACT="act"
 elif command -v gh >/dev/null 2>&1 && gh act --version >/dev/null 2>&1; then

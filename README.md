@@ -72,14 +72,20 @@ every push to `main`; set the repository's Pages source to "GitHub Actions". Pul
 requests build the docs (warnings are errors) and upload the result as a
 `github-pages` artifact for inspection.
 
-The GitHub Actions workflows can be run with [act](https://github.com/nektos/act),
-which needs a running Docker engine. It is not provided by pixi; install one of:
+The GitHub Actions workflows can be run with [act](https://github.com/nektos/act).
+The tasks below run jobs directly on the host, so they need Node.js on `PATH` (for
+`setup-pixi`); Docker is only needed if you run jobs or steps in containers. `act` is
+not provided by pixi; install one of:
 
 ```bash
 brew install act                                       # macOS (Homebrew)
 gh extension install https://github.com/nektos/gh-act  # macOS/Linux, runs as `gh act`
-curl https://raw.githubusercontent.com/nektos/act/master/install.sh | sudo bash -s -- -b /usr/local/bin  # Linux
 ```
+
+On Linux, download a tagged release from
+<https://github.com/nektos/act/releases>, verify the archive against the release's
+`checksums.txt` (`sha256sum --ignore-missing -c checksums.txt`), and put the `act`
+binary on your `PATH`.
 
 The tasks below use `act` if it is on `PATH` and fall back to `gh act`
 (`scripts/act.sh`). Jobs run directly on your machine (`-P ubuntu-latest=-self-hosted`)

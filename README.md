@@ -73,9 +73,11 @@ requests build the docs (warnings are errors) and upload the result as a
 `github-pages` artifact for inspection.
 
 The GitHub Actions workflows can be run with [act](https://github.com/nektos/act).
-The tasks below run jobs directly on the host, so they need Node.js on `PATH` (for
-`setup-pixi`); Docker is only needed if you run jobs or steps in containers. `act` is
-not provided by pixi; install one of:
+The tasks below run jobs directly on the host. Put Node.js 24 on `PATH` for
+`setup-pixi`, and use a version of `act` or `gh act` that supports `node24`
+actions (for example, standalone `act` v0.2.99). Docker is only needed if jobs
+or steps run in containers. Pixi does not provide `act`; install one of the
+following:
 
 ```bash
 brew install act                                       # macOS (Homebrew)

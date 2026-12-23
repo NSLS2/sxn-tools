@@ -11,6 +11,7 @@ from bluesky.plans import count
 from bluesky.run_engine import call_in_bluesky_event_loop
 from nslsii.ophyd_async.devices.shutter import ShutterStatus
 from tiled.client import from_uri
+from tiled.queries import Eq, Key
 
 
 @pytest.fixture
@@ -35,13 +36,22 @@ def _check_run(run, uid):
     assert run.metadata["stop"]["exit_status"] == "success", uid
 
 
-def test_read_commissioning_run(operator_catalog):
-    uid = os.environ["SXN_ACCEPTANCE_UID"]
-    field = os.environ["SXN_ACCEPTANCE_FIELD"]
-    run = operator_catalog[uid]
-    _check_run(run, uid)
-    sample = run["primary"][field].read(slice=slice(0, 1))
-    assert np.asarray(sample).size > 0, f"Empty primary/{field} in {uid}"
+def test_read_recent_run(operator_catalog):
+    runs = (
+        operator_catalog.search(Eq("stop.exit_status", "success"))
+        .search(Key("stop.num_events.primary") > 0)
+        .sort(("start.time", -1))
+    )
+    for uid, run in runs.items():
+        primary = run["primary"]
+        for descriptor in primary.descriptors:
+            for field, key in descriptor["data_keys"].items():
+                if not key["shape"]:
+                    print(f"Reading {uid}/primary/{field}")
+                    sample = primary[field].read(slice=slice(0, 1))
+                    assert np.asarray(sample).size == 1, f"Empty scalar {field} in {uid}"
+                    return
+    pytest.fail("No successful run with scalar primary data found in sxn/raw")
 
 
 @pytest.mark.hardware

@@ -121,6 +121,7 @@ ignore = ["docs/_ext"]
 # Run pytest with all our checkers, and don't spam us with massive tracebacks on error
 addopts = """
     --tb=native -vv --strict-markers --doctest-modules
+    -m "not external_service"
     --doctest-glob="*.rst" --doctest-glob="*.md"
     --ignore=docs/examples --ignore=docs/_scripts --ignore=docs/_ext --ignore=docs/_build --ignore=docs/conf.py
     --ignore=src/sxn_tools/profiles
@@ -132,7 +133,13 @@ filterwarnings = [
     "ignore:typeMap is deprecated:DeprecationWarning:ldap3",
 ]
 # Doctest python code in docs, python code in src docstrings, test functions in tests
-testpaths = "docs src tests"
+testpaths = "docs src tests/unit tests/integration"
+markers = [
+    "external_service(name): requires a named service not provisioned by the test suite",
+    "hardware: requires access to live hardware",
+    "motion: requires permission to move hardware",
+    "beam: requires beam",
+]
 log_format = "%(asctime)s,%(msecs)03d %(levelname)s (%(threadName)s) %(message)s"
 log_date_format = "%H:%M:%S"
 
@@ -186,9 +193,6 @@ known-first-party = ["sxn_tools"]
 "tests/**/*" = ["D", "S101", "SLF001"]
 # Profiles import names for use in the interactive session
 "src/sxn_tools/profiles/**/*" = ["F401"]
-# Acceptance workflows run in the profile's namespace with %run -i: they use its names,
-# import their helpers after adding this directory to sys.path, and are numbered files
-"acceptance_tests/**/*" = ["E402", "F821", "N999"]
 
 [tool.ruff.lint.flake8-import-conventions.extend-aliases]
 # We often shorten "Annotated" to "A" for brevity

@@ -32,7 +32,7 @@ jobs:
         run: pixi run --as-is -e dev pre-commit run --all-files --show-diff-on-failure
 
   unit-tests:
-    name: Unit Tests (Python ${{ matrix.python-version }})
+    name: Unit and Integration (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -59,7 +59,7 @@ jobs:
           pixi-bin-path: ${{ runner.temp }}/pixi/bin/pixi
           environments: ${{ matrix.environment }}
 
-      - name: Run tests
+      - name: Run unit tests, doctests and self-contained integration tests
         run: pixi run --as-is -e ${{ matrix.environment }} tests
 
       - name: Build distributions

@@ -100,8 +100,32 @@ Use the Python names directly at the collection prompt.
 
 ## Acceptance tests
 
-[`acceptance_tests/`](https://github.com/NSLS2/sxn-tools/tree/main/acceptance_tests)
-holds workflows to run by hand in the profile at the beamline. They check what the unit
-tests and mock mode can not: device connections and motor record configuration, the
-Redis and Tiled services, camera acquisition to Tiled, and motion with the controls
-engineer present. Its README describes each workflow and how to run it safely.
+On the SXN workstation, set `BEAMLINE_ACRONYM=SXN` (or `ENDSTATION_ACRONYM=SXN`)
+and use your normal Tiled reader credentials. Set
+`SXN_ACCEPTANCE_UID` to a known successful commissioning run in `sxn/raw` and
+`SXN_ACCEPTANCE_FIELD` to a populated field in its primary stream. Keep the same
+reference run across shifts. `pixi run acceptance` reads it without loading the
+profile or contacting an IOC.
+
+With the front-end shutter already closed, `cam_a_1` approved for acquisition,
+the collection profile's Redis settings and Tiled writing key configured, and
+the commissioning proposal active,
+`pixi run acceptance --hardware` also counts the camera and reads its frame back
+by the new UID. This configures detector plugins and writes a run and a file;
+it is not a read-only diagnostic. Run serially when no other session owns the
+detector. Do not disable suspenders to get a passing result.
+
+Tests in `tests/acceptance/` require explicit opt-in. Unmarked checks need no
+hardware, motion or beam. Mark every requirement independently: a motor move
+requires both `hardware` and `motion`; beam alignment requires all three.
+Pass `--hardware`, `--motion`, and `--beam` only for authorized capabilities.
+No motion or beam test is included yet. Add `--collect-only` to preview the
+selection without connecting to services or hardware.
+
+Keep all integration tests in `tests/integration/`. If the suite can start the
+service itself (as it does for Tiled), leave the test unmarked: it runs on PRs.
+Only mark a test `@pytest.mark.external_service("service-name")` when that
+service must already be running. Configure its test endpoint for the nightly
+runner, not a production beamline service. Nightly runs the full integration
+suite; to select just those checks locally, run
+`pixi run -e dev pytest tests/integration -m external_service`.

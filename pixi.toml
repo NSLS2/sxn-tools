@@ -141,6 +141,7 @@ ruff = ">=0.17.6,<0.18"
 tiled-server = ">=0.2.23,<0.3,!=0.2.24"
 
 [feature.dev.tasks]
+acceptance = { cmd = "pytest tests/acceptance --acceptance", default-environment = "dev", description = "Check operations on the SXN workstation" }
 tests = { cmd = "pytest --cov=src/sxn_tools --cov-report=term", default-environment = "dev", description = "Run the unit tests with coverage" }
 lint = { cmd = "pre-commit run --all-files", default-environment = "dev", description = "Run all pre-commit checks on every file" }
 update-template = { cmd = "copier update --trust .", default-environment = "dev", description = "Update the project from the latest copier template" }

@@ -4,7 +4,6 @@ import runpy
 import sys
 import time
 
-import httpx
 import numpy as np
 import pytest
 from bluesky.plans import count
@@ -22,11 +21,7 @@ def operator_catalog():
     writing_key = os.getenv("TILED_BLUESKY_WRITING_API_KEY_SXN")
     if writing_key and os.getenv("TILED_API_KEY") == writing_key:
         pytest.fail("Use operator reading credentials, not the acquisition key")
-    root = from_uri(
-        "https://tiled.nsls2.bnl.gov",
-        timeout=httpx.Timeout(10),
-        prompt_for_reauthentication=False,
-    )
+    root = from_uri("https://tiled.nsls2.bnl.gov")
     with root.context:
         yield root["sxn/raw"]
 

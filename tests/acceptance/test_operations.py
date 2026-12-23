@@ -44,7 +44,9 @@ def test_read_recent_run(operator_catalog):
                 if not key["shape"]:
                     print(f"Reading {uid}/primary/{field}")
                     sample = primary[field].read(slice=slice(0, 1))
-                    assert np.asarray(sample).size == 1, f"Empty scalar {field} in {uid}"
+                    assert np.asarray(sample).size == 1, (
+                        f"Empty scalar {field} in {uid}"
+                    )
                     return
     pytest.fail("No successful run with scalar primary data found in sxn/raw")
 

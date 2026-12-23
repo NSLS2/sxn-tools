@@ -2,7 +2,11 @@
 
 Start a session with `BS_PROFILE=collection pixi run start`. Use `RE` to run
 plans, `connections.connected` to see which devices connected, and `c[uid]` to
-read a run. The default uses live hardware and writes to `sxn/raw`. `--mock`
+read a run.
+
+## Startup modes
+
+The default uses live hardware and writes to `sxn/raw`. `--mock`
 simulates hardware; `--local-tiled` changes only the catalog and **keeps hardware live**.
 
 ## Acceptance checks

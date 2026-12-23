@@ -140,6 +140,15 @@ ruff = ">=0.17.6,<0.18"
 # tiled 0.2.24 is missing dependencies
 tiled-server = ">=0.2.23,<0.3,!=0.2.24"
 
+[feature.dev.tasks.acceptance]
+cmd = "pytest tests/acceptance --acceptance"
+default-environment = "dev"
+description = "Check operations on the SXN workstation"
+
+[feature.dev.tasks.acceptance.env]
+REDIS_HOST = "xf29id1-sxn-redis1.nsls2.bnl.gov"
+REDIS_PORT = "6380"
+
 [feature.dev.tasks]
 tests = { cmd = "pytest --cov=src/sxn_tools --cov-report=term", default-environment = "dev", description = "Run the unit tests with coverage" }
 lint = { cmd = "pre-commit run --all-files", default-environment = "dev", description = "Run all pre-commit checks on every file" }
